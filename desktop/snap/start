@@ -1,0 +1,6 @@
+#!/bin/sh
+# Загрузка библиотек GNOME и Mesa в изолированной среде snapd.
+set -eu
+exec "$SNAP/gpu-2404/bin/gpu-2404-provider-wrapper" \
+    "$SNAP_DESKTOP_RUNTIME/command-chain/desktop-launch" \
+    "$SNAP/app/shoal" --no-sandbox "$@"

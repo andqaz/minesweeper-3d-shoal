@@ -1,0 +1,52 @@
+# Метаданные автономной игры. Версия подставляется из DEB при сборке.
+name: minesweeper-3d-shoal
+title: "Minesweeper 3D: SHOAL"
+version: '@VERSION@'
+base: core24
+architectures: [amd64]
+grade: stable
+confinement: strict
+license: Proprietary
+summary: Clear four animated Minesweeper worlds with a safe first move
+description: |
+  Open every safe square and flag hidden mines. Start with a ten-step
+  tutorial, play a classic board or design your own up to 40 by 30.
+
+  Watch barrels roll off a pirate pier, clear grass on a farm, uncover
+  blue ice under snow or sweep sand from carved stone in Egypt.
+  Rotate the camera, zoom in and try to beat your five best times.
+
+  Play offline in 21 languages. Scores and settings stay on this device.
+apps:
+  minesweeper-3d-shoal:
+    command: bin/start
+    plugs: [desktop, desktop-legacy, gsettings, opengl, wayland, x11, audio-playback, browser-support]
+environment:
+  SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform
+  GTK_USE_PORTAL: '1'
+plugs:
+  gnome-46-2404:
+    interface: content
+    target: $SNAP/gnome-platform
+    default-provider: gnome-46-2404
+  gpu-2404:
+    interface: content
+    target: $SNAP/gpu-2404
+    default-provider: mesa-2404
+  gtk-3-themes:
+    interface: content
+    target: $SNAP/data-dir/themes
+    default-provider: gtk-common-themes
+  icon-themes:
+    interface: content
+    target: $SNAP/data-dir/icons
+    default-provider: gtk-common-themes
+  sound-themes:
+    interface: content
+    target: $SNAP/data-dir/sounds
+    default-provider: gtk-common-themes
+layout:
+  /usr/share/libdrm:
+    bind: $SNAP/gpu-2404/libdrm
+  /usr/share/drirc.d:
+    symlink: $SNAP/gpu-2404/drirc.d
