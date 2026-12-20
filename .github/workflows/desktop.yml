@@ -1,4 +1,4 @@
-# РЎР±РѕСЂРєР° Р°РІС‚РѕРЅРѕРјРЅС‹С… РїСЂРёР»РѕР¶РµРЅРёР№ РёР· СЃРѕРґРµСЂР¶РёРјРѕРіРѕ play Рё РїСЂРѕРІРµСЂРєР° Р·Р°РїСѓСЃРєР° РЅР° С†РµР»РµРІРѕР№ РћРЎ.
+# Сборка автономных приложений из содержимого play и проверка запуска на целевой ОС.
 name: Desktop
 on: workflow_dispatch
 permissions:
@@ -15,7 +15,7 @@ jobs:
           - os: macos-15
             arch: arm64
             platform: mac
-          - os: macos-15-intel
+          - os: macos-15
             arch: x64
             platform: mac
     runs-on: ${{ matrix.os }}
@@ -31,6 +31,9 @@ jobs:
       - name: Sign locally and verify Mac
         if: runner.os == 'macOS'
         run: |
+          if [ "${{ matrix.arch }}" = x64 ]; then
+            arch -x86_64 /usr/bin/true
+          fi
           bundle=$(find dist -maxdepth 2 -name SHOAL.app -print -quit)
           codesign --force --deep --sign - "$bundle"
           codesign --verify --deep --strict "$bundle"
