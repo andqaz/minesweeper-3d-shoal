@@ -619,6 +619,9 @@ dialog[data-page="languages"] {
   letter-spacing: normal;
 }
 #worlds button {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: clamp(11px, 3.2vw, 14px);
   overflow-wrap: anywhere;
 }
 nav > button {

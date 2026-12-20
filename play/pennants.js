@@ -1,4 +1,4 @@
-// Объёмные флажки с волнами ткани и общим с Unreal рисунком четырёх гербов.
+// Объёмные флажки с волнами ткани и общим с Unreal рисунком гербов.
 import * as T from "./three.module.min.js";
 const cloth = await (await fetch("./cloth.glsl")).text();
 const noise = await (await fetch("./noise.glsl")).text();

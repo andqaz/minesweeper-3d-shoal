@@ -89,6 +89,9 @@ header output [data-icon]::before {
 [data-icon="snow"] {
   --tile: 0% 100%;
 }
+#worlds [data-icon="steppe"]::before {
+  background: url(steppe.svg) center / contain no-repeat;
+}
 [data-icon="dunes"] {
   --tile: 20% 100%;
 }

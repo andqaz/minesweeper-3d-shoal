@@ -44,7 +44,8 @@ export function nature(scene) {
     roots = [];
   const dummy = new T.Object3D();
   function setup(theme, w, h) {
-    grass.visible = theme === 1;
+    const dry = theme === 4;
+    grass.visible = theme === 1 || dry;
     began = -5;
     power = 0;
     for (const b of bursts) b.at = -5;
@@ -72,6 +73,21 @@ export function nature(scene) {
           0.16,
         );
         const shade = Math.random();
+        if (dry) {
+          const sun = 0.26 + 0.27 * shade + 0.07 * Math.sin(x * 3 + y);
+          colors.push(
+            0.112,
+            0.115,
+            0.054,
+            0.19,
+            0.17,
+            0.074,
+            sun,
+            sun * 0.95,
+            0.54 * sun,
+          );
+          continue;
+        }
         colors.push(
           0.014,
           0.045,

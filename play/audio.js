@@ -69,8 +69,9 @@ export function unlock() {
   if (context.state === "suspended") context.resume();
 }
 /** Меняет только музыкальный контекст. Без номера включает меню. */
-export function soundtrack(index = menuGroup) {
-  group = index;
+export function soundtrack(index) {
+  // Подборка 4 закреплена за меню, а пятый мир использует треки M50–M52.
+  group = index === 4 ? 5 : (index ?? menuGroup);
   music?.select(group);
 }
 /** Применяет сохранённые уровни в процентах ко всем трём шинам. */

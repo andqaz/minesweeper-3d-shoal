@@ -1,8 +1,8 @@
 // Непрерывная поверхность клеток WebGL. Карта раскрытия хранит прогресс каждого участка.
 import { embers } from "./embers.js";
 import * as T from "./three.module.min.js";
-const [noise, ocean, soil, plume, surfaces] = await Promise.all(
-  ["noise", "ocean", "panel", "plume", "surfaces"].map(async (file) =>
+const [noise, ocean, soil, plume, surfaces, steppe] = await Promise.all(
+  ["noise", "ocean", "panel", "plume", "surfaces", "steppe"].map(async (file) =>
     (await fetch("./" + file + ".glsl")).text(),
   ),
 );
@@ -37,7 +37,7 @@ export function surface(scene) {
         float r=length(q);
         float lip=1.-smoothstep(.0,.14,abs(r-.36));
         point.z=-.15*(1.-smoothstep(.1,.36,r))+lip*(.07+.065*hash2(p));
-    }else if(theme>2.5){
+    }else if(theme>2.5 && theme<3.5){
         float phase=hash2(floor(p))*6.;
         float crest=.06+.085*sin(5.*q.y+phase);
         float slope=1.-abs(q.x-crest)/(q.x>crest?.5-crest:.5+crest);
@@ -54,6 +54,7 @@ export function surface(scene) {
  uniform sampler2D stateMap;
  ${noise}
  ${surfaces}
+  ${steppe}
   ${soil.replace("vec4 shade", "vec4 soil")}
  void main(){
  vec2 p=(loc-.5)*grid;
@@ -68,6 +69,8 @@ export function surface(scene) {
     rgb=crater(local,clock);
  }else if(theme<.5){
     rgb=soil(local,clock,vec3(1.),.26,eye).rgb;
+ }else if(theme>3.5){
+    rgb=grasslandTile(local,clock,status.r,status.b);
  }else if(theme>2.5){
     rgb=soil(local,clock,vec3(status.b,0.,max(status.r,status.g)),.12,eye).rgb;
  }else if(theme>1.5){
@@ -93,6 +96,7 @@ export function surface(scene) {
   ${noise}
   ${ocean.replace("vec4 shade", "vec4 sea")}
   ${surfaces}
+  ${steppe}
   ${soil.replace("vec4 shade", "vec4 soil")}
   void main(){
     vec2 p=(loc-.5)*90.;
@@ -100,6 +104,7 @@ export function surface(scene) {
     if(theme<.5)gl_FragColor=sea(p,clock,vec3(0.),0.,eye);
     else if(theme<1.5)gl_FragColor=soil(p,clock,vec3(1.),.69,eye);
     else if(theme<2.5) gl_FragColor=soil(p,clock,vec3(.14,.25,.46),.96,eye);
+    else if(theme>3.5)gl_FragColor=prairie(p,clock);
     else gl_FragColor=soil(p,clock,vec3(.82,.69,.53),.16,eye);
     #include <colorspace_fragment>
   }`,
@@ -145,7 +150,7 @@ export function surface(scene) {
   let map;
   function setup(w, h, theme) {
     uniforms.grid.value.set(w, h);
-    rails.visible = theme === 1;
+    rails.visible = theme === 1 || theme === 4;
     rails.count = 0;
     for (let i = 0; i <= w; i++)
       rails.setMatrixAt(
@@ -187,7 +192,7 @@ export function surface(scene) {
       map.image.data[4 * i + 1] = tile.userData.ignition <= t ? 255 : 0;
       map.image.data[4 * i + 2] = tile.userData.numbered ? 255 : 0;
       if (uniforms.theme.value >= 2 && u > 0 && u < 1) {
-        const sand = uniforms.theme.value === 3;
+        const sand = uniforms.theme.value >= 3;
         for (let k = 0; k < 3; k++) {
           let a = k * 2.094 + i;
           pose.position.set(

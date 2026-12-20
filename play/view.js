@@ -54,13 +54,13 @@ export function createView(canvas, board) {
       ctx.strokeRect(7, 7, 114, 114);
     }
     ctx.fillStyle =
-      grass === 3 && code > 0
+      grass >= 3 && code > 0
         ? ["", "#093355", "#06471e", "#811606", "#411262"][code] || "#180703"
         : colors[code] || "#ffdfa1";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.font = "bold 77px sans-serif";
-    ctx.shadowColor = grass === 3 ? "white" : "black";
+    ctx.shadowColor = grass >= 3 ? "white" : "black";
     ctx.shadowBlur = 4;
     ctx.fillText(code < 0 ? "" : code || "", 64, 68);
     if (code === -4 || code === -5) {
@@ -278,7 +278,7 @@ export function createView(canvas, board) {
       }
       const hot = hover === i && !board.result() && code < 0;
       const u = delay
-        ? Math.min(1, Math.max(0, (t - delay) / (grass === 3 ? 0.84 : 0.44)))
+        ? Math.min(1, Math.max(0, (t - delay) / (grass >= 3 ? 0.84 : 0.44)))
         : 0;
       tile.userData.numbered = code > 0;
       tile.userData.progress = u * u * (3 - 2 * u);
@@ -299,7 +299,7 @@ export function createView(canvas, board) {
       tile.visible = hot || (code > 0 && u > 0.58);
       if (tile.visible) tile.material = material(code, hot);
       tile.position.z =
-        hot && grass === 0 ? 0.012 : hot && grass === 3 ? 0.15 : 0.04;
+        hot && grass === 0 ? 0.012 : hot && grass >= 3 ? 0.15 : 0.04;
     });
     flags.update(t, tiles, grass);
     landscape.update(t, tiles);

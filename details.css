@@ -24,6 +24,10 @@ body {
   --tone: #f1fcff;
   --rise: 32vh;
 }
+.hero[data-world="4"] {
+  --tone: #ffe194;
+  --rise: -5vh;
+}
 .hero[data-world="3"] {
   --tone: #ffba59;
   --rise: -6vh;
@@ -409,7 +413,7 @@ li {
   padding: 10px;
 }
 .steppe {
-  margin-top: clamp(20px, 2.4vw, 42px);
+  grid-column: 1 / -1;
 }
 @media (min-width: 761px) {
   .island.steppe {

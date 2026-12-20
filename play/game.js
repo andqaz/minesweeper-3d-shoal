@@ -328,7 +328,7 @@ const initial = restoreLayout();
 const galleryWorld = new window.URLSearchParams(window.location.search).get(
   "world",
 );
-const fromGallery = /^[0-3]$/.test(galleryWorld);
+const fromGallery = /^[0-4]$/.test(galleryWorld);
 if (fromGallery) initial[3] = Number(galleryWorld);
 [width.value, height.value, mines.value, find("#field select").selectedIndex] =
   initial;

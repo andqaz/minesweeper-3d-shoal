@@ -1,4 +1,4 @@
-// Гербы четырёх миров в локальных координатах полотна. Общий код для Unreal и WebGL.
+// Гербы миров в локальных координатах полотна. Общий код для Unreal и WebGL.
 float stitch(vec2 p, vec2 a, vec2 b, float width){
     vec2 v=b-a;
     return 1.-smoothstep(width,width+.024,length(p-a-v*clamp(dot(p-a,v)/dot(v,v),0.,1.)));
@@ -10,7 +10,15 @@ vec4 shade(vec2 uv,float t,vec3 tint,float state){
     vec3 ivory=vec3(1.,.94,.73);
     vec3 dye;
     float emblem=0.;
-    if(state<.2){
+    if(state>1.){
+        dye=vec3(.004,.33,.47);
+        float r=length(p);
+        float ray=cos(16.*atan(p.y,p.x));
+        emblem=1.-smoothstep(.30,.33,r);
+        emblem=max(emblem,smoothstep(.54,.89,ray)*(1.-smoothstep(.34,.57,r))*smoothstep(.31,.37,r));
+        if(uv.x<.13)emblem=smoothstep(.59,.81,cos(uv.y*52.+x*26.));
+        dye=mix(dye,gold,emblem);
+    }else if(state<.2){
         dye=vec3(.013,.021,.036);
         emblem=max(stitch(p,vec2(-.46,.2),vec2(.46,.60),.052),stitch(p,vec2(.46,.2),vec2(-.46,.60),.052));
         emblem=max(emblem,1.-smoothstep(.37,.40,length((p+vec2(0.,.20))*vec2(.94,1.04))));

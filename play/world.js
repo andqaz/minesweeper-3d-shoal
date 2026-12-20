@@ -3,7 +3,8 @@ import * as T from "./three.module.min.js";
 import { attachLanterns } from "./lanterns.js";
 import { pier } from "./pier.js";
 import { miniatures } from "./miniatures.js";
-const names = ["Bay", "Farm", "Noel", "Dunes"];
+import { steppeMotion } from "./steppe-motion.js";
+const names = ["Bay", "Farm", "Noel", "Dunes", "Steppe"];
 function decode(data) {
   const stream = new DataView(data);
   let offset = 0;
@@ -27,6 +28,7 @@ function decode(data) {
       yaw = real();
     if (count > 100000 || offset + 40 * count > data.byteLength)
       throw new Error("Повреждённая модель окружения");
+    const metal = motion >= 10 && motion <= 13;
     const glass = [];
     const points = [],
       colors = [];
@@ -36,8 +38,7 @@ function decode(data) {
       if (color === 0xefff9d2d) glass.push(...points.slice(-9));
       const rgb = new T.Color(color & 0xffffff);
       if (color >>> 24) rgb.multiplyScalar(2.2);
-      else if (motion >= 10)
-        rgb.multiplyScalar(0.9 + 0.17 * Math.sin(i * 91.27));
+      else if (metal) rgb.multiplyScalar(0.9 + 0.17 * Math.sin(i * 91.27));
       for (let j = 0; j < 3; j++) colors.push(rgb.r, rgb.g, rgb.b);
     }
     const geometry = new T.BufferGeometry();
@@ -49,8 +50,8 @@ function decode(data) {
       new T.MeshStandardMaterial({
         vertexColors: true,
         side: T.DoubleSide,
-        roughness: motion >= 10 ? 0.32 : 0.81,
-        metalness: motion >= 10 ? 0.28 : 0,
+        roughness: metal ? 0.32 : 0.81,
+        metalness: metal ? 0.28 : 0,
       }),
     );
     attachLanterns(mesh, glass);
@@ -68,6 +69,7 @@ export function world(scene) {
     h,
     active = -1;
   const cache = new Map();
+  const animateSteppe = steppeMotion();
   const mines = miniatures(scene),
     cargo = pier(scene);
   let capacity = 0;
@@ -100,7 +102,7 @@ export function world(scene) {
       .get(theme)
       .then((models) => {
         if (theme !== active) return;
-        items = models.filter((item) => item.motion < 10);
+        items = models.filter((item) => item.motion < 10 || item.motion >= 14);
         const template = models.find(
           (item) => item.motion === (capacity > 105 ? 11 : 10),
         );
@@ -133,11 +135,13 @@ export function world(scene) {
       lamp.distance = 2.2 * unit;
       lamp.intensity = unit * unit * (3 + 0.2 * Math.sin(t * 3 + i));
     });
-    items.forEach(({ mesh, motion, x, y, z, yaw }, i) => {
+    items.forEach((item, i) => {
+      const { mesh, motion, x, y, z, yaw } = item;
       const phase = t + i * 2.188;
       mesh.position.set(anchor(x, w), anchor(y, h), unit * (z - 0.29));
       mesh.scale.setScalar(unit);
       mesh.rotation.set(0, 0, yaw, "ZYX");
+      if (active === 4) return animateSteppe(item, t, unit, phase);
       switch (motion) {
         case 1:
           mesh.position.z += unit * 0.067 * Math.sin(phase * 1.6);

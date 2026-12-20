@@ -16,7 +16,7 @@ function shuffle(last) {
 
 /** Создаёт проигрыватель в разблокированном аудиоконтексте и подключает его к музыкальной шине. */
 export function player(ctx, output) {
-  const lists = Array.from({ length: 5 }, () => ({
+  const lists = Array.from({ length: 6 }, () => ({
     queue: shuffle(),
     last: -1,
     track: null,

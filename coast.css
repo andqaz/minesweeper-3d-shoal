@@ -335,6 +335,10 @@ footer a:hover {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
+  .gallery button:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 4.2;
+  }
   button {
     aspect-ratio: 1.9;
     font-size: 16px;

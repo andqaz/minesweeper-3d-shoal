@@ -18,11 +18,11 @@ SHOAL — классический «Сапёр» для одного игрок
 | --- | --- | --- |
 | ![Поле в траве](farm.png) | ![Лёд под снегом](winter.png) | ![Плиты под песком](egypt.png) |
 
-**1.0.1 · Степь · Windows / Linux**
+**1.0.1 · Степь · Windows / Linux / Браузер**
 
 В казахстанской степи под травой и песком скрыты камни с древними наскальными рисунками. У юрт пасутся лошади, а дети качаются на алтыбақане.
 
-![Степь](steppe.png)
+[![Степь](steppe.png)](https://andqaz.github.io/minesweeper-3d-shoal/play/?world=4&lang=ru)
 
 | Интерактивное обучение | Алтыбақан |
 | --- | --- |
@@ -55,7 +55,7 @@ SHOAL — классический «Сапёр» для одного игрок
 
 | | Windows / Linux | Браузер |
 | --- | --- | --- |
-| Миры | 5 | 4 |
+| Миры | 5 | 5 |
 | Технологии | Unreal Engine 5.9.0, C++ Shipping | JavaScript, WebAssembly, Three.js r180, WebGL 2 |
 | Поставка | GitHub Releases · ZIP, TAR.GZ, DEB, Snap | Статические файлы на GitHub Pages |
 | Сохранения | Слот Unreal SaveGame `ShoalProfile` | Хранилище сайта `localStorage` |

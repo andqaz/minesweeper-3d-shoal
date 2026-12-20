@@ -8,7 +8,7 @@
     <title>Minesweeper 3D: SHOAL</title>
     <meta
       name="description"
-      content="Play Minesweeper in four animated 3D worlds. Learn with an interactive tutorial, design your own board or beat your best time."
+      content="Play Minesweeper in five animated 3D worlds. Learn with an interactive tutorial, design your own board or beat your best time."
     />
     <meta property="og:title" content="Minesweeper 3D: SHOAL" />
     <meta
@@ -16,9 +16,9 @@
       content="https://andqaz.github.io/minesweeper-3d-shoal/bay.png"
     />
     <link rel="icon" href="play/shoal.png" />
-    <link rel="stylesheet" href="coast.css?v=3" />
-    <script src="coast.js?v=7" type="module"></script>
-    <link rel="stylesheet" href="details.css?v=7" />
+    <link rel="stylesheet" href="coast.css?v=4" />
+    <script src="coast.js?v=8" type="module"></script>
+    <link rel="stylesheet" href="details.css?v=8" />
   </head>
   <body>
     <header>
@@ -93,6 +93,9 @@
                 >Egypt</span
               >
             </button>
+            <button aria-pressed="false">
+              <img src="steppe.png" alt="" fetchpriority="low" /><span>Steppe</span>
+            </button>
           </div>
           <a class="down" href="#about"
             ><span data-copy="about"></span
@@ -119,19 +122,6 @@
       <section class="block" id="worlds">
         <h2 data-copy="worldHeading"></h2>
         <div class="islands"></div>
-        <a class="island steppe" href="#specs">
-          <div class="photo">
-            <img loading="lazy" src="steppe.png" alt="" /><b>05</b>
-          </div>
-          <div class="caption">
-            <h3 data-copy="steppeName"></h3>
-            <p data-copy="steppe"></p>
-            <strong
-              ><span data-copy="download"></span>
-              <bdi>Windows · Linux</bdi> ↓</strong
-            >
-          </div>
-        </a>
         <template id="island">
           <a class="island"
             ><div class="photo"><img loading="lazy" alt="" /><b></b></div>

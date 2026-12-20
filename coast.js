@@ -23,10 +23,10 @@ const choices = [...document.querySelectorAll(".gallery button")];
 const scene = document.querySelector(".scene img");
 const start = document.querySelector("#start");
 const params = new window.URLSearchParams(window.location.search);
-const response = await fetch("catalog.json?v=6");
+const response = await fetch("catalog.json?v=7");
 if (!response.ok) throw new Error("Missing SHOAL catalog");
 const catalog = await response.json();
-let world = /^[0-3]$/.test(params.get("world"))
+let world = /^[0-4]$/.test(params.get("world"))
   ? Number(params.get("world"))
   : 0;
 select.replaceChildren(
@@ -40,13 +40,14 @@ select.value = [
   "en",
 ].find((code) => Object.hasOwn(catalog, code));
 
-const keys = ["bay", "farm", "winter", "egypt"];
+const keys = ["bay", "farm", "winter", "egypt", "steppe"];
 const islands = choices.map((button, i) => {
   const link = document
     .querySelector("#island")
     .content.firstElementChild.cloneNode(true);
   link.querySelector("img").src = button.querySelector("img").src;
   link.querySelector("b").textContent = "0" + (i + 1);
+  if (keys[i] === "steppe") link.classList.add("steppe");
   document.querySelector(".islands").append(link);
   return link;
 });

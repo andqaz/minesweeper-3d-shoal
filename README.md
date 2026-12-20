@@ -18,11 +18,11 @@ The board stays on one plane as you rotate and zoom the camera. On the pier, eve
 | --- | --- | --- |
 | ![Clearing the grass](farm.png) | ![Ice beneath the snow](winter.png) | ![Carved sandstone beneath the dunes](egypt.png) |
 
-**1.0.1 · Steppe · Windows / Linux**
+**1.0.1 · Steppe · Windows / Linux / Browser**
 
 In the Kazakh steppe, clear grass and sand to reveal ancient rock art. Horses graze beside yurts and children ride an altybakan swing.
 
-![Steppe](steppe.png)
+[![Steppe](steppe.png)](https://andqaz.github.io/minesweeper-3d-shoal/play/?world=4&lang=en)
 
 | Interactive tutorial | Altybakan |
 | --- | --- |
@@ -54,7 +54,7 @@ Both editions run the same C++ board logic. The Windows build runs it natively i
 
 | | Windows / Linux | Browser |
 | --- | --- | --- |
-| Worlds | 5 | 4 |
+| Worlds | 5 | 5 |
 | Runtime | Unreal Engine 5.9.0, C++ Shipping | JavaScript modules, WebAssembly, Three.js r180, WebGL 2 |
 | Distribution | GitHub Releases · ZIP, TAR.GZ, DEB, Snap | Static files on GitHub Pages |
 | Local data | Unreal SaveGame slot `ShoalProfile` | Browser `localStorage` |

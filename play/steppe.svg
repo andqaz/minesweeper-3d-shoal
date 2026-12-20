@@ -1,0 +1,13 @@
+<!-- Эмблема степного мира для выбора темы в меню WebGL. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <defs>
+  <linearGradient id="felt"><stop stop-color="#bb8250"/><stop offset=".45" stop-color="#fff9dc"/><stop offset="1" stop-color="#d8ac76"/></linearGradient>
+ </defs>
+ <g stroke="#241929" stroke-width="3" stroke-linejoin="round">
+  <path d="M22 15V9h20v6" fill="#ffbd55"/>
+  <path fill="url(#felt)" d="M5 30Q10 19 22 14h20q12 5 17 16v22q-27 9-54 0Z"/>
+  <path fill="#1bbcb9" d="M5 28q27 7 54 0v8q-27 7-54 0Z"/>
+  <path fill="#ad4220" d="M24 56V39h16v17Z"/>
+ </g>
+ <path stroke="#ffd35c" stroke-width="3" d="M32 41v14M10 32l5 2 5-1 4 2m16 0 4-2 5 1 5-2"/>
+</svg>

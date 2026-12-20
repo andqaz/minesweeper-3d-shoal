@@ -18,11 +18,11 @@ SHOAL — бір адамға арналған классикалық «Сапе
 | --- | --- | --- |
 | ![Шөп басқан алаң](farm.png) | ![Қар астындағы мұз](winter.png) | ![Құм астындағы тас тақталар](egypt.png) |
 
-**1.0.1 · Дала · Windows / Linux**
+**1.0.1 · Дала · Windows / Linux / Браузер**
 
 Қазақ даласында шөп пен құмның астынан көне тас суреттері көрінеді. Киіз үйлердің жанында жылқылар жайылып, балалар алтыбақан тебеді.
 
-![Дала](steppe.png)
+[![Дала](steppe.png)](https://andqaz.github.io/minesweeper-3d-shoal/play/?world=4&lang=kk)
 
 | Ойын үйрену | Алтыбақан |
 | --- | --- |
@@ -55,7 +55,7 @@ SHOAL — бір адамға арналған классикалық «Сапе
 
 | | Windows / Linux | Браузер |
 | --- | --- | --- |
-| Әлемдер | 5 | 4 |
+| Әлемдер | 5 | 5 |
 | Технологиялар | Unreal Engine 5.9.0, C++ Shipping | JavaScript, WebAssembly, Three.js r180, WebGL 2 |
 | Тарату | GitHub Releases · ZIP, TAR.GZ, DEB, Snap | GitHub Pages сайтындағы статикалық файлдар |
 | Деректерді сақтау | Unreal SaveGame жүйесіндегі `ShoalProfile` | Браузердің `localStorage` қоймасы |
