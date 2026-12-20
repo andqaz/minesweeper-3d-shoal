@@ -4,7 +4,7 @@
 
 [Браузерде ойнау](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=kk) · [Windows x64 үшін жүктеп алу](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Ойын әлемін таңдау](https://andqaz.github.io/minesweeper-3d-shoal/?lang=kk)
 
-[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/minesweeper-3d-shoal_1.0.0-1_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/minesweeper-3d-shoal_1.0.0-1_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
 > **[Лицензия](LICENSE.md)** — Жеке ойнауға және кодты зерттеуге болады. Коммерциялық пайдалану, тарату және туынды нұсқа жасау үшін жазбаша рұқсат қажет.
 
