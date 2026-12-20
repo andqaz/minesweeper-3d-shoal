@@ -1,0 +1,37 @@
+{
+  "name": "minesweeper-3d-shoal",
+  "productName": "SHOAL",
+  "version": "1.0.0",
+  "description": "Minesweeper 3D with four animated worlds and a ten-step tutorial",
+  "author": "Andrey Komarov",
+  "license": "UNLICENSED",
+  "private": true,
+  "homepage": "https://andqaz.github.io/minesweeper-3d-shoal/",
+  "main": "desktop/main.cjs",
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.andqaz.shoal",
+    "files": [
+      "desktop/*.cjs",
+      "play/**/*"
+    ],
+    "asar": true,
+    "icon": "desktop/icon.png",
+    "linux": {
+      "target": "deb",
+      "executableName": "shoal",
+      "category": "Game",
+      "maintainer": "Andrey Komarov <138860524+andqaz@users.noreply.github.com>",
+      "artifactName": "SHOAL-Ubuntu-${arch}.${ext}"
+    },
+    "mac": {
+      "target": "zip",
+      "category": "public.app-category.puzzle-games",
+      "identity": null,
+      "artifactName": "SHOAL-Mac-${arch}.${ext}"
+    }
+  }
+}

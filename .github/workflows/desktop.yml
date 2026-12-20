@@ -1,0 +1,54 @@
+# Сборка автономных приложений из содержимого play и проверка запуска на целевой ОС.
+name: Desktop
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            arch: x64
+            platform: linux
+          - os: macos-15
+            arch: arm64
+            platform: mac
+          - os: macos-15-intel
+            arch: x64
+            platform: mac
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - name: Package
+        run: npx --no-install electron-builder --${{ matrix.platform }} --${{ matrix.arch }} --publish never
+      - name: Sign locally and verify Mac
+        if: runner.os == 'macOS'
+        run: |
+          bundle=$(find dist -maxdepth 2 -name SHOAL.app -print -quit)
+          codesign --force --deep --sign - "$bundle"
+          codesign --verify --deep --strict "$bundle"
+          file "$bundle/Contents/MacOS/SHOAL"
+          ditto -c -k --keepParent "$bundle" "SHOAL-Mac-${{ matrix.arch }}.zip"
+          "$bundle/Contents/MacOS/SHOAL" --shoal-smoke
+      - name: Verify Ubuntu
+        if: runner.os == 'Linux'
+        run: |
+          dpkg-deb -I dist/*.deb
+          cp dist/*.deb SHOAL-Ubuntu-amd64.deb
+          dpkg-deb -x SHOAL-Ubuntu-amd64.deb unpacked
+          xvfb-run -a unpacked/opt/SHOAL/shoal --shoal-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.platform }}-${{ matrix.arch }}
+          path: |
+            SHOAL-*
+            shoal-test.png
+          retention-days: 5

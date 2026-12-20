@@ -197,6 +197,10 @@ find("#settings").onclick = () =>
   lesson.active ? lesson.leave() : show("home");
 find("#close").onclick = () => show("home");
 find("#exit").onclick = () => {
+  if (window.location.protocol === "shoal:") {
+    window.location.assign("shoal://game/quit");
+    return;
+  }
   if (fromGallery) {
     window.location.assign(
       "../?lang=" + document.documentElement.lang + "&world=" + options[3],
