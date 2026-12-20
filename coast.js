@@ -1,5 +1,8 @@
 /* Выбор языка и мира в витрине. Подписи приходят из словаря игры и каталога магазина. */
 import { setupEffects, switchScene } from "./effects.js?v=2";
+import { configureDownload } from "./download.js";
+
+configureDownload();
 const select = document.querySelector("select");
 const header = document.querySelector("header");
 
@@ -20,7 +23,7 @@ const choices = [...document.querySelectorAll(".gallery button")];
 const scene = document.querySelector(".scene img");
 const start = document.querySelector("#start");
 const params = new window.URLSearchParams(window.location.search);
-const response = await fetch("catalog.json?v=3");
+const response = await fetch("catalog.json?v=4");
 if (!response.ok) throw new Error("Missing SHOAL catalog");
 const catalog = await response.json();
 let world = /^[0-3]$/.test(params.get("world"))

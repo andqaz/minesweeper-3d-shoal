@@ -16,8 +16,8 @@
       content="https://andqaz.github.io/minesweeper-3d-shoal/bay.png"
     />
     <link rel="icon" href="play/shoal.png" />
-    <link rel="stylesheet" href="coast.css?v=2" />
-    <script src="coast.js?v=4" type="module"></script>
+    <link rel="stylesheet" href="coast.css?v=3" />
+    <script src="coast.js?v=5" type="module"></script>
     <link rel="stylesheet" href="details.css?v=5" />
   </head>
   <body>
@@ -65,7 +65,10 @@
                 <svg viewBox="0 0 24 24">
                   <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
                 </svg>
-                <span dir="ltr">Windows · Linux</span>
+                <span class="downloadText"
+                  ><span data-copy="download">Download</span
+                  ><small dir="ltr"></small
+                ></span>
               </a>
             </div>
             <aside class="terms">
@@ -143,11 +146,15 @@
             <div class="downloads" dir="ltr">
               <a
                 class="downloadLink"
+                data-build="winX64"
+                data-platform="Windows x64"
                 href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip"
                 >↓ x64 ZIP · 324 MB</a
               >
               <a
                 class="downloadLink"
+                data-build="winArm"
+                data-platform="Windows ARM64"
                 href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip"
                 >↓ ARM64 ZIP · 306 MB</a
               >
@@ -173,11 +180,15 @@
               >
               <a
                 class="downloadLink"
+                data-build="deb"
+                data-platform="Ubuntu / Debian · DEB"
                 href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb"
                 >↓ Ubuntu DEB · 367 MB</a
               >
               <a
                 class="downloadLink"
+                data-build="linux"
+                data-platform="Linux x86_64"
                 href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz"
                 >↓ Linux TAR.GZ · 404 MB</a
               >

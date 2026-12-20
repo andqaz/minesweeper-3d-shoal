@@ -144,6 +144,7 @@ a {
   color: inherit;
 }
 .actions {
+  align-items: stretch;
   gap: 14px;
   flex-wrap: wrap;
 }
@@ -158,6 +159,22 @@ a {
   color: white;
   box-shadow: 0 4px #05212b;
   transition: transform 0.2s;
+}
+#download {
+  padding-block: 8px;
+  min-width: 0;
+}
+.downloadText {
+  display: grid;
+  text-align: start;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.downloadText small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a9e5df;
+  text-align: inherit;
 }
 #start {
   color: #152730;
