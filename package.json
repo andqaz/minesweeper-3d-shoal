@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Minesweeper 3D with four animated worlds and a ten-step tutorial",
   "author": "Andrey Komarov",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE.md",
   "private": true,
   "homepage": "https://andqaz.github.io/minesweeper-3d-shoal/",
   "main": "desktop/main.cjs",
@@ -15,6 +15,7 @@
   "build": {
     "appId": "io.github.andqaz.shoal",
     "files": [
+      "LICENSE.md",
       "desktop/*.cjs",
       "play/**/*"
     ],

@@ -4,6 +4,8 @@
 
 [Play in your browser](https://andqaz.github.io/minesweeper-3d-shoal/play/) · [Download for Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Explore the four worlds](https://andqaz.github.io/minesweeper-3d-shoal/?lang=en)
 
+> **[License](LICENSE.md)** — Personal play and code study only. No commercial use, redistribution or derivative versions without written permission.
+
 SHOAL is a single-player take on classic Minesweeper. Open every safe square to win. A number tells you how many mines touch that square, including diagonally. Use flags to mark suspected mines. If you open a mine, the round ends.
 
 The board stays on one plane as you rotate and zoom the camera. On the pier, every safe move sends a barrel tumbling into the bay. In Egypt, the wind sweeps sand off a carved stone slab.

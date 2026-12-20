@@ -1,0 +1,67 @@
+/* Страница условий, собираемая из LICENSE.md. Переключение переводов работает без JavaScript. */
+body {
+  margin: 0;
+  background: #041b24;
+  color: #e0eeef;
+  font:
+    17px/1.7 system-ui,
+    sans-serif;
+}
+main,
+nav {
+  max-width: 48rem;
+  margin: auto;
+  padding: 1.5rem clamp(18px, 5vw, 60px);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  border-bottom: 1px solid #81cfc940;
+}
+nav a:first-child {
+  margin-right: auto;
+  font-weight: bold;
+  color: #ffd379;
+}
+a {
+  color: #86e6d4;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: white;
+}
+h1,
+h2,
+h3 {
+  color: #ffda92;
+  line-height: 1.27;
+}
+h1 {
+  font:
+    700 clamp(30px, 5vw, 50px)/1.14 Georgia,
+    serif;
+}
+h3 {
+  margin-top: 2em;
+}
+li {
+  margin: 0.7rem 0;
+}
+li::marker {
+  color: #82d6cd;
+}
+article {
+  display: none;
+  padding-bottom: 2rem;
+  scroll-margin-top: 22rem;
+}
+article:target,
+main:not(:has(article:target)) #en {
+  display: block;
+}
+@supports not selector(:has(*)) {
+  article {
+    display: block;
+  }
+}

@@ -558,3 +558,20 @@ footer a:first-child {
     display: none;
   }
 }
+.terms {
+  margin-top: 24px;
+  max-width: 38em;
+  color: #d1e6e6;
+  text-shadow: 0 1px 4px #00151e;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.terms a {
+  display: inline;
+  color: var(--gold);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.terms a:hover {
+  color: white;
+}

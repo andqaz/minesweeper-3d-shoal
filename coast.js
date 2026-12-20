@@ -5,7 +5,7 @@ const choices = [...document.querySelectorAll(".gallery button")];
 const scene = document.querySelector(".scene img");
 const start = document.querySelector("#start");
 const params = new window.URLSearchParams(window.location.search);
-const response = await fetch("catalog.json?v=2");
+const response = await fetch("catalog.json?v=3");
 if (!response.ok) throw new Error("Missing SHOAL catalog");
 const catalog = await response.json();
 let world = /^[0-3]$/.test(params.get("world"))
@@ -53,6 +53,10 @@ function render() {
     button.querySelector("span").textContent = text.worlds[index];
   });
   document.querySelector(".playLink").href = start.href;
+  const section = ["ru", "kk"].includes(lang) ? lang : "en";
+  document.querySelectorAll('[data-copy="licenseLabel"]').forEach((link) => {
+    link.href = "license.html#" + section;
+  });
   document.querySelector('meta[name="description"]').content = text.short;
   document
     .querySelectorAll("[data-copy]")
