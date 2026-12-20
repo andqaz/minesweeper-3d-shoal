@@ -1,30 +1,63 @@
 # Minesweeper 3D: SHOAL
 
-[Play in the browser](https://andqaz.github.io/minesweeper-3d-shoal/play/) · [Download for Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Visit the game site](https://andqaz.github.io/minesweeper-3d-shoal/)
+**English** · [Русский](README.ru.md) · [Қазақша](README.kk.md)
 
-Clear every safe square without triggering a mine. Start with the interactive tutorial, try a classic board or choose your own dimensions and mine count. Your best times stay on your device.
+[Play in your browser](https://andqaz.github.io/minesweeper-3d-shoal/play/) · [Download for Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Explore the four worlds](https://andqaz.github.io/minesweeper-3d-shoal/?lang=en)
 
-![A game on the pier in the pirate bay](bay.png)
+SHOAL is a single-player take on classic Minesweeper. Open every safe square to win. A number tells you how many mines touch that square, including diagonally. Use flags to mark suspected mines. If you open a mine, the round ends.
 
-| Farm | Winter village | Egypt |
+The board stays on one plane as you rotate and zoom the camera. On the pier, every safe move sends a barrel tumbling into the bay. In Egypt, the wind sweeps sand off a carved stone slab.
+
+[![A partly cleared pier in the pirate bay](bay.png)](https://andqaz.github.io/minesweeper-3d-shoal/play/?world=0&lang=en)
+
+| [Farm](https://andqaz.github.io/minesweeper-3d-shoal/play/?world=1&lang=en) | [Winter village](https://andqaz.github.io/minesweeper-3d-shoal/play/?world=2&lang=en) | [Egypt](https://andqaz.github.io/minesweeper-3d-shoal/play/?world=3&lang=en) |
 | --- | --- | --- |
-| ![Farm](farm.png) | ![Snow and ice](winter.png) | ![Ancient Egypt](egypt.png) |
+| ![Clearing the grass](farm.png) | ![Ice beneath the snow](winter.png) | ![Carved sandstone beneath the dunes](egypt.png) |
 
-## Playing
+## Getting started
 
-* Click or tap to open a square. Right-click or use flag mode to mark a mine.
-* Drag to rotate the view. Use the mouse wheel or pinch to zoom.
-* The browser edition uses WebGL 2 and WebAssembly. Choose your language on first launch.
-* For Windows 10/11 x64, extract the entire release ZIP and launch **Shoal.exe**. Keep the Engine and Shoal folders next to it.
+**Browser.** Open [the game](https://andqaz.github.io/minesweeper-3d-shoal/play/) in a browser with WebGL 2 and WebAssembly. Choose one of 21 languages. The ten-step tutorial lets you practice on a 5 × 5 board without affecting your records.
 
-## Сапёр 3D
+**Windows 10/11 x64.** Download **SHOAL-Win64.zip** from [Releases](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest). Extract the entire archive into a writable folder. Run **Shoal.exe** with the `Engine` and `Shoal` folders beside it. The game runs offline.
 
-[Играть](https://andqaz.github.io/minesweeper-3d-shoal/?lang=ru) · Откройте все клетки без мин. Отмечайте подозрительные клетки флажками. Правила можно освоить за десять шагов прямо в игре.
+Choose **9 × 9** with 10 mines, **16 × 16** with 40 or **30 × 16** with 99. Custom boards support 5–40 columns, 5–30 rows and 1 to `width × height − 9` mines.
 
-## Сапер 3D
+| Action | Controls |
+| --- | --- |
+| Open a square | Left-click or tap |
+| Place or remove a flag | Right-click, hold for 450 ms or use flag mode |
+| Open the neighbors of a number | Click the number when the adjacent flag count matches it. A misplaced flag can still cost you the game. |
+| Orbit / zoom / pan | Drag / scroll or pinch / drag with the middle mouse button |
+| Reset camera / restart / pause | **F** or **Home** / **R** / **Esc** |
 
-[Ойнау](https://andqaz.github.io/minesweeper-3d-shoal/?lang=kk) · Мина жоқ ұяшықтардың бәрін ашыңыз. Мина бар деп ойлаған ұяшықтарға жалауша қойыңыз. Ойын ережесін он қадамда меңгере аласыз.
+## How the game works
 
-## Credits
+Both editions run the same C++ board logic. The Windows build runs it natively in Unreal Engine. The browser loads the compiled module and renders the scene with Three.js.
 
-© 2026 Andrey Komarov. All rights reserved. This repository contains the website and browser distribution. Third-party licenses are included for [Three.js](play/LICENSE-three.txt), [Noto Sans Bengali](play/notosansbengali-OFL.txt) and [Noto Sans Devanagari](play/notosansdevanagari-OFL.txt).
+| | Windows | Browser |
+| --- | --- | --- |
+| Runtime | Unreal Engine 5.8.4, C++ x64 Shipping | JavaScript modules, WebAssembly, Three.js r180, WebGL 2 |
+| Distribution | Portable ZIP in GitHub Releases | Static files on GitHub Pages |
+| Local data | Unreal SaveGame slot `ShoalProfile` | Browser `localStorage` |
+
+The five fastest wins are saved for each combination of width, height and mine count. Paused time is excluded. Changing worlds keeps the same leaderboard. Records stay local to each edition.
+
+### From a click to an open square
+
+1. **Hit testing.** [view.js](play/view.js) casts a ray through the pointer onto the board. On the pier, `pickCargo` also checks the barrel shapes. At a low camera angle the barrel under the pointer can sit in front of a completely different square.
+2. **Mine placement.** [game.js](play/game.js) passes a random seed to [field.wasm](play/field.wasm). The first reveal excludes the chosen square and all its neighbors. Mines are drawn without replacement from the remaining cells.
+3. **Clearing an area.** The C++ model uses a fixed queue of up to 1,200 cells to expand empty regions until it reaches numbered squares. Clicking a number with matching flags uses the same reveal logic.
+4. **Chain reactions.** The model orders unflagged mines by squared distance from the first blast. The next detonation starts 970 ms later. The sequence accelerates and finishes within nine seconds, even on dense boards. Correctly flagged mines remain intact.
+
+### Rendering and audio
+
+[world.js](play/world.js) loads each world's binary geometry into Three.js buffers. [pier.js](play/pier.js) uses instanced meshes for repeated objects. GLSL shaders draw [water](play/ocean.glsl), [flag emblems](play/cloth.glsl) and [smoke](play/plume.glsl). [music.js](play/music.js) maintains separate shuffled playlists for the menu and each world, with a three-second crossfade between tracks.
+
+## Repository contents
+
+This repository hosts the [website](index.html) and [playable web build](play/). The Unreal project and original C++ sources are private. To preview the published files locally, run `python -m http.server 8000 --bind 127.0.0.1` in the repository root and open [localhost:8000](http://127.0.0.1:8000/). HTTP is needed because the game fetches its WASM module, shaders and scene data at runtime.
+
+---
+
+© 2026 Andrey Komarov. All rights reserved.
+Third-party licenses · [Three.js](play/LICENSE-three.txt) · [Noto Sans Bengali](play/notosansbengali-OFL.txt) · [Noto Sans Devanagari](play/notosansdevanagari-OFL.txt)
