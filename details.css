@@ -1,11 +1,14 @@
 /* Секции сайта, демонстрация ходов и эффекты окружения. Цвета связаны с выбором мира в шапке. */
 html {
+  --header-height: 100px;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 body {
   display: block;
 }
 .hero {
+  padding-top: var(--header-height);
   position: relative;
   isolation: isolate;
   min-height: 100svh;
@@ -74,7 +77,17 @@ body {
   }
 }
 header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
   background: linear-gradient(#02121dd9, transparent);
+}
+header.scrolled {
+  background: #031822f2;
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 1px #ffcf7438,
+    0 6px 24px #00121f40;
 }
 nav {
   display: flex;

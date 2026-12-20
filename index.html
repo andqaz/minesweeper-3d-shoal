@@ -17,38 +17,36 @@
     />
     <link rel="icon" href="play/shoal.png" />
     <link rel="stylesheet" href="coast.css?v=2" />
-    <script src="coast.js?v=3" type="module"></script>
-    <link rel="stylesheet" href="details.css?v=3" />
+    <script src="coast.js?v=4" type="module"></script>
+    <link rel="stylesheet" href="details.css?v=4" />
   </head>
   <body>
+    <header>
+      <div class="brand">
+        <img src="play/shoal.png" alt="" width="52" height="52" /><b>SHOAL</b>
+      </div>
+      <nav>
+        <a href="#about" data-copy="about"></a
+        ><a href="#worlds" data-copy="worldHeading"></a
+        ><a href="#specs" data-copy="requirements"></a>
+      </nav>
+      <label>
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18" />
+        </svg>
+        <select aria-label="Language">
+          <option>English</option>
+        </select>
+      </label>
+    </header>
     <main>
       <section class="hero" id="top">
         <div class="scene" aria-hidden="true">
           <img src="bay.png" alt="" fetchpriority="high" />
           <div class="dust"></div>
         </div>
-        <header>
-          <div class="brand">
-            <img src="play/shoal.png" alt="" width="52" height="52" /><b
-              >SHOAL</b
-            >
-          </div>
-          <nav>
-            <a href="#about" data-copy="about"></a
-            ><a href="#worlds" data-copy="worldHeading"></a
-            ><a href="#specs" data-copy="requirements"></a>
-          </nav>
-          <label>
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9" />
-              <ellipse cx="12" cy="12" rx="4" ry="9" />
-              <path d="M3 12h18" />
-            </svg>
-            <select aria-label="Language">
-              <option>English</option>
-            </select>
-          </label>
-        </header>
         <div class="stage">
           <div class="intro">
             <div id="genre">Minesweeper 3D</div>

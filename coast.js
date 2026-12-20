@@ -1,6 +1,21 @@
 /* Выбор языка и мира в витрине. Подписи приходят из словаря игры и каталога магазина. */
 import { setupEffects, switchScene } from "./effects.js?v=2";
 const select = document.querySelector("select");
+const header = document.querySelector("header");
+
+// На узких экранах перевод может занять несколько строк. Учитываем их при переходе по якорям.
+function measureHeader() {
+  document.documentElement.style.setProperty(
+    "--header-height",
+    header.offsetHeight + "px",
+  );
+}
+function updateHeader() {
+  header.classList.toggle("scrolled", window.scrollY > 0);
+}
+new ResizeObserver(measureHeader).observe(header);
+window.addEventListener("scroll", updateHeader, { passive: true });
+updateHeader();
 const choices = [...document.querySelectorAll(".gallery button")];
 const scene = document.querySelector(".scene img");
 const start = document.querySelector("#start");
@@ -105,6 +120,7 @@ choices.forEach(
 );
 select.onchange = render;
 render();
+measureHeader();
 // Высота разделов меняется после загрузки перевода. Восстанавливаем прямую ссылку.
 if (window.location.hash) {
   document
