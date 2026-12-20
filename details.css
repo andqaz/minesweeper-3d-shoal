@@ -428,6 +428,22 @@ i {
 .playLink:hover i {
   translate: 6px;
 }
+@media (min-width: 1080px) {
+  .systems {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 761px) and (max-width: 1079px) {
+  .systems article:last-child {
+    grid-column: 1 / -1;
+  }
+}
+.downloads {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+  max-width: 100%;
+}
 .systems article {
   border-top: 2px solid #e7b759;
   background: linear-gradient(150deg, #133541, #071f29);

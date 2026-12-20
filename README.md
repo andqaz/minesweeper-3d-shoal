@@ -4,6 +4,8 @@
 
 [Play in your browser](https://andqaz.github.io/minesweeper-3d-shoal/play/) · [Download for Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Explore the four worlds](https://andqaz.github.io/minesweeper-3d-shoal/?lang=en)
 
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/minesweeper-3d-shoal_1.0.0-1_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+
 > **[License](LICENSE.md)** — Personal play and code study only. No commercial use, redistribution or derivative versions without written permission.
 
 SHOAL is a single-player take on classic Minesweeper. Open every safe square to win. A number tells you how many mines touch that square, including diagonally. Use flags to mark suspected mines. If you open a mine, the round ends.
@@ -22,6 +24,10 @@ The board stays on one plane as you rotate and zoom the camera. On the pier, eve
 
 **Windows 10/11 x64.** Download **SHOAL-Win64.zip** from [Releases](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest). Extract the entire archive into a writable folder. Run **Shoal.exe** with the `Engine` and `Shoal` folders beside it. The game runs offline.
 
+**Windows 11 ARM64.** Extract the ARM64 ZIP and run **Shoal.exe**. The architecture was verified, but the build has not been tested on ARM hardware.
+
+**Linux x86_64.** Use a Vulkan driver. Extract the TAR.GZ and run `./SHOAL/Shoal.sh`. On Ubuntu, install the DEB and open SHOAL from Applications.
+
 Choose **9 × 9** with 10 mines, **16 × 16** with 40 or **30 × 16** with 99. Custom boards support 5–40 columns, 5–30 rows and 1 to `width × height − 9` mines.
 
 | Action | Controls |
@@ -36,10 +42,10 @@ Choose **9 × 9** with 10 mines, **16 × 16** with 40 or **30 × 16** with 99. C
 
 Both editions run the same C++ board logic. The Windows build runs it natively in Unreal Engine. The browser loads the compiled module and renders the scene with Three.js.
 
-| | Windows | Browser |
+| | Windows / Linux | Browser |
 | --- | --- | --- |
-| Runtime | Unreal Engine 5.8.4, C++ x64 Shipping | JavaScript modules, WebAssembly, Three.js r180, WebGL 2 |
-| Distribution | Portable ZIP in GitHub Releases | Static files on GitHub Pages |
+| Runtime | Unreal Engine 5.9.0, C++ Shipping | JavaScript modules, WebAssembly, Three.js r180, WebGL 2 |
+| Distribution | GitHub Releases · ZIP, TAR.GZ, DEB, Snap | Static files on GitHub Pages |
 | Local data | Unreal SaveGame slot `ShoalProfile` | Browser `localStorage` |
 
 The five fastest wins are saved for each combination of width, height and mine count. Paused time is excluded. Changing worlds keeps the same leaderboard. Records stay local to each edition.

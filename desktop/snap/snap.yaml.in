@@ -20,7 +20,7 @@ description: |
 apps:
   minesweeper-3d-shoal:
     command: bin/start
-    plugs: [desktop, desktop-legacy, gsettings, opengl, wayland, x11, audio-playback, browser-support]
+    plugs: [desktop, desktop-legacy, gsettings, opengl, wayland, x11, audio-playback]
 environment:
   SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform
   GTK_USE_PORTAL: '1'

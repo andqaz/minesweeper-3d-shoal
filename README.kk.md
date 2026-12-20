@@ -4,6 +4,8 @@
 
 [Браузерде ойнау](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=kk) · [Windows x64 үшін жүктеп алу](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Ойын әлемін таңдау](https://andqaz.github.io/minesweeper-3d-shoal/?lang=kk)
 
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/minesweeper-3d-shoal_1.0.0-1_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+
 > **[Лицензия](LICENSE.md)** — Жеке ойнауға және кодты зерттеуге болады. Коммерциялық пайдалану, тарату және туынды нұсқа жасау үшін жазбаша рұқсат қажет.
 
 SHOAL — бір адамға арналған классикалық «Сапер» ойыны. Жеңу үшін мина жоқ ұяшықтардың бәрін ашыңыз. Ашылған ұяшықтағы сан оның айналасында қанша мина бар екенін көрсетеді. Қиғаш орналасқан ұяшықтар да есепке алынады. Мина бар деп ойлаған ұяшыққа жалауша қойыңыз. Мина жасырылған ұяшықты ашсаңыз, ұтыласыз.
@@ -22,6 +24,10 @@ SHOAL — бір адамға арналған классикалық «Сапе
 
 **Windows 10/11 x64 үшін** [соңғы шығарылымнан](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest) **SHOAL-Win64.zip** файлын жүктеп алыңыз. Мұрағаттағы барлық файлды жазуға рұқсат берілген қалтаға шығарыңыз. **Shoal.exe** файлын іске қосыңыз. `Engine` және `Shoal` қалталарын сол жерде қалдырыңыз. Интернетсіз де ойнауға болады.
 
+**Windows 11 ARM64.** ARM64 жүйесіне арналған ZIP мұрағатын шығарып, **Shoal.exe** файлын іске қосыңыз. Архитектурасы тексерілді, ARM64 құрылғысында әлі сыналған жоқ.
+
+**Linux x86_64.** Vulkan драйвері қажет. TAR.GZ мұрағатын шығарып, `./SHOAL/Shoal.sh` пәрменін орындаңыз. Ubuntu жүйесінде DEB пакетін орнатып, SHOAL ойынын қолданбалар мәзірінен ашуға болады.
+
 Дайын алаңдар — **9 × 9** (10 мина), **16 × 16** (40 мина) және **30 × 16** (99 мина). Өз алаңыңызда 5–40 баған мен 5–30 жол болуы мүмкін. Ең аз мина саны — 1, ең көбі — `баған саны × жол саны − 9`.
 
 | Әрекет | Басқару |
@@ -37,10 +43,10 @@ SHOAL — бір адамға арналған классикалық «Сапе
 
 Екі нұсқада да ойын ережелері бір C++ модулінде жазылған. Windows жүйесінде ол Unreal Engine ойынының құрамында орындалады. Браузерде ережелерді WebAssembly модулі орындайды, ал көріністі Three.js бейнелейді.
 
-| | Windows | Браузер |
+| | Windows / Linux | Браузер |
 | --- | --- | --- |
-| Технологиялар | Unreal Engine 5.8.4, C++ x64 Shipping | JavaScript, WebAssembly, Three.js r180, WebGL 2 |
-| Тарату | GitHub Releases жүйесіндегі ZIP мұрағаты | GitHub Pages сайтындағы статикалық файлдар |
+| Технологиялар | Unreal Engine 5.9.0, C++ Shipping | JavaScript, WebAssembly, Three.js r180, WebGL 2 |
+| Тарату | GitHub Releases · ZIP, TAR.GZ, DEB, Snap | GitHub Pages сайтындағы статикалық файлдар |
 | Деректерді сақтау | Unreal SaveGame жүйесіндегі `ShoalProfile` | Браузердің `localStorage` қоймасы |
 
 Алаң өлшемі мен мина санының әр үйлесімі үшін ең үздік бес уақыт сақталады. Үзіліс уақыты есептелмейді. Ойын әлемін ауыстырсаңыз да рекордтар сақталады. Windows пен браузердегі нәтижелер өзара синхрондалмайды.

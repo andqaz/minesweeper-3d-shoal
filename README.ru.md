@@ -4,6 +4,8 @@
 
 [Играть в браузере](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=ru) · [Скачать для Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Выбрать мир](https://andqaz.github.io/minesweeper-3d-shoal/?lang=ru)
 
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/minesweeper-3d-shoal_1.0.0-1_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+
 > **[Лицензия](LICENSE.md)** — Можно играть для себя и изучать код. Для коммерческого использования, распространения и создания своих версий нужно письменное разрешение.
 
 SHOAL — классический «Сапёр» для одного игрока. Чтобы победить, откройте все клетки без мин. Цифра показывает, сколько мин спрятано по соседству, включая клетки по диагонали. Отмечайте подозрительные места флажками. Если откроете мину, партия закончится.
@@ -22,6 +24,10 @@ SHOAL — классический «Сапёр» для одного игрок
 
 **Для Windows 10/11 x64** скачайте **SHOAL-Win64.zip** из [последнего релиза](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest). Полностью распакуйте архив в папку, куда можно записывать файлы. Запустите **Shoal.exe**. Оставьте рядом папки `Engine` и `Shoal`. Играть можно без интернета.
 
+**Windows 11 ARM64.** Распакуйте ZIP для ARM64 и запустите **Shoal.exe**. Архитектура проверена, запуск на устройстве ARM64 пока не тестировался.
+
+**Linux x86_64.** Нужен драйвер Vulkan. Распакуйте TAR.GZ и запустите `./SHOAL/Shoal.sh`. В Ubuntu можно установить DEB и открыть SHOAL из меню приложений.
+
 Есть три готовых поля — **9 × 9** с 10 минами, **16 × 16** с 40 и **30 × 16** с 99. Для своего поля задайте от 5 до 40 столбцов, от 5 до 30 строк и от одной мины до `ширина × высота − 9`.
 
 | Действие | Управление |
@@ -37,10 +43,10 @@ SHOAL — классический «Сапёр» для одного игрок
 
 Обе версии используют одни и те же правила на C++. В Windows они встроены в игру на Unreal Engine. В браузере их выполняет модуль WebAssembly, а сцену рисует Three.js.
 
-| | Windows | Браузер |
+| | Windows / Linux | Браузер |
 | --- | --- | --- |
-| Технологии | Unreal Engine 5.8.4, C++ x64 Shipping | JavaScript, WebAssembly, Three.js r180, WebGL 2 |
-| Поставка | Переносимый ZIP в GitHub Releases | Статические файлы на GitHub Pages |
+| Технологии | Unreal Engine 5.9.0, C++ Shipping | JavaScript, WebAssembly, Three.js r180, WebGL 2 |
+| Поставка | GitHub Releases · ZIP, TAR.GZ, DEB, Snap | Статические файлы на GitHub Pages |
 | Сохранения | Слот Unreal SaveGame `ShoalProfile` | Хранилище сайта `localStorage` |
 
 Для каждой комбинации ширины, высоты и числа мин игра хранит пять лучших времён. Пауза не учитывается. Мир можно менять без потери рекордов. Между Windows и браузером результаты не синхронизируются.

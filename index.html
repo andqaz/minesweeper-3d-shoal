@@ -18,7 +18,7 @@
     <link rel="icon" href="play/shoal.png" />
     <link rel="stylesheet" href="coast.css?v=2" />
     <script src="coast.js?v=4" type="module"></script>
-    <link rel="stylesheet" href="details.css?v=4" />
+    <link rel="stylesheet" href="details.css?v=5" />
   </head>
   <body>
     <header>
@@ -61,14 +61,11 @@
                   <path d="M6 4L20 12L6 20Z" fill="currentColor" /></svg
                 ><span>Play</span></a
               >
-              <a
-                id="download"
-                href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip"
-              >
+              <a id="download" href="#specs">
                 <svg viewBox="0 0 24 24">
                   <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
                 </svg>
-                <span>Windows x64</span>
+                <span dir="ltr">Windows · Linux</span>
               </a>
             </div>
             <aside class="terms">
@@ -138,15 +135,53 @@
             <h3>Windows</h3>
             <ul>
               <li dir="ltr">Windows 10 / 11 · x64</li>
+              <li dir="ltr">Windows 11 · ARM64</li>
               <li dir="ltr">DirectX 11 · Shader Model 5</li>
               <li data-copy="disk"></li>
             </ul>
             <p data-copy="install"></p>
-            <a
-              class="downloadLink"
-              href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip"
-              >↓ SHOAL-Win64.zip · 314 MB</a
-            >
+            <div class="downloads" dir="ltr">
+              <a
+                class="downloadLink"
+                href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip"
+                >↓ x64 ZIP · 324 MB</a
+              >
+              <a
+                class="downloadLink"
+                href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip"
+                >↓ ARM64 ZIP · 306 MB</a
+              >
+            </div>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m6 9 3 3-3 3m6 0h6" />
+            </svg>
+            <h3>Linux</h3>
+            <ul>
+              <li dir="ltr">Linux · x86_64</li>
+              <li dir="ltr">Vulkan · SM5 / SM6</li>
+              <li dir="ltr">TAR.GZ → ./SHOAL/Shoal.sh</li>
+            </ul>
+            <p data-copy="linuxInstall"></p>
+            <div class="downloads" dir="ltr">
+              <a
+                class="downloadLink"
+                href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb"
+                >↓ Ubuntu DEB · 367 MB</a
+              >
+              <a
+                class="downloadLink"
+                href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz"
+                >↓ Linux TAR.GZ · 404 MB</a
+              >
+              <a
+                class="downloadLink"
+                href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/minesweeper-3d-shoal_1.0.0-1_amd64.snap"
+                >↓ Snap · 377 MB</a
+              >
+            </div>
           </article>
           <article>
             <svg viewBox="0 0 24 24">
