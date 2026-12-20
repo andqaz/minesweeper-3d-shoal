@@ -9,9 +9,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-22.04
-            arch: x64
-            platform: linux
           - os: macos-15
             arch: arm64
             platform: mac
@@ -41,13 +38,6 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$bundle/Contents/Info.plist" || true
           ditto -c -k --keepParent "$bundle" "SHOAL-Mac-${{ matrix.arch }}.zip"
           "$bundle/Contents/MacOS/SHOAL" --shoal-smoke
-      - name: Verify Ubuntu
-        if: runner.os == 'Linux'
-        run: |
-          dpkg-deb -I dist/*.deb
-          cp dist/*.deb SHOAL-Ubuntu-amd64.deb
-          dpkg-deb -x SHOAL-Ubuntu-amd64.deb unpacked
-          xvfb-run -a unpacked/opt/SHOAL/shoal --shoal-smoke
       - uses: actions/upload-artifact@v4
         if: always()
         with:

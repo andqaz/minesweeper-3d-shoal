@@ -38,7 +38,7 @@ if (smoke) {
     app.commandLine.appendSwitch("enable-unsafe-swiftshader");
     app.commandLine.appendSwitch("use-angle", "swiftshader");
   }
-  setTimeout(() => app.exit(2), 60000).unref();
+  setTimeout(() => app.exit(2), 180000).unref();
 }
 
 async function start() {

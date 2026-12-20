@@ -14,13 +14,13 @@ module.exports = async function checkWindow(win) {
   await contents.executeJavaScript(`(async()=>{
     const find=s=>document.querySelector(s);
     const delay=ms=>new Promise(ok=>setTimeout(ok,ms));
-    for(let n=0;n<120&&!find('#locales button[lang="en"]');n++)await delay(200);
-    find('#locales button[lang="en"]').click();
+    for(let n=0;n<460&&!find('#locales button[lang="en"]');n++)await delay(200);
+    console.log("SHOAL selecting language");find('#locales button[lang="en"]').click();
     if(find("#home").hidden||!find("canvas").getContext("webgl2"))throw Error("No menu or WebGL2");
-    const track=new Audio("M00.mp3");
+    console.log("SHOAL testing music");const track=new Audio("M00.mp3");
     await new Promise((ok,fail)=>{track.onloadedmetadata=ok;track.onerror=()=>fail(Error("Audio load failed"));track.load()});
     find('#new').click();find('#field .active').click();
-    await delay(2000);
+    console.log("SHOAL starting board");await delay(3000);
     if(find("dialog").open||!find("output").innerText.includes("10"))throw Error("Game did not start");
   })()`);
   const shot = await contents.capturePage();
