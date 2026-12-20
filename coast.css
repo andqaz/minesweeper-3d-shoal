@@ -20,7 +20,7 @@ body {
 }
 .scene,
 .scene::after {
-  position: fixed;
+  position: absolute;
   inset: 0;
   overflow: hidden;
   z-index: -1;
@@ -95,7 +95,7 @@ select {
   cursor: pointer;
   max-width: 39vw;
 }
-main {
+.stage {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -131,7 +131,7 @@ h1 {
   color: transparent;
   filter: drop-shadow(0 5px #552e14) drop-shadow(0 9px 15px #00131a);
 }
-p {
+.intro p {
   font-size: clamp(17px, 1.45vw, 24px);
   line-height: 1.55;
   max-width: 25em;
@@ -290,7 +290,7 @@ footer a:hover {
     padding: 6px 9px;
     font-size: 14px;
   }
-  main {
+  .stage {
     padding-top: max(150px, 24svh);
     gap: 35px;
   }

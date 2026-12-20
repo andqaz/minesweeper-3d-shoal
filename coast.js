@@ -1,10 +1,11 @@
 /* Выбор языка и мира в витрине. Подписи приходят из словаря игры и каталога магазина. */
+import { setupEffects, switchScene } from "./effects.js?v=2";
 const select = document.querySelector("select");
 const choices = [...document.querySelectorAll(".gallery button")];
 const scene = document.querySelector(".scene img");
 const start = document.querySelector("#start");
 const params = new window.URLSearchParams(window.location.search);
-const response = await fetch("catalog.json");
+const response = await fetch("catalog.json?v=2");
 if (!response.ok) throw new Error("Missing SHOAL catalog");
 const catalog = await response.json();
 let world = /^[0-3]$/.test(params.get("world"))
@@ -21,6 +22,18 @@ select.value = [
   "en",
 ].find((code) => Object.hasOwn(catalog, code));
 
+const keys = ["bay", "farm", "winter", "egypt"];
+const islands = choices.map((button, i) => {
+  const link = document
+    .querySelector("#island")
+    .content.firstElementChild.cloneNode(true);
+  link.querySelector("img").src = button.querySelector("img").src;
+  link.querySelector("b").textContent = "0" + (i + 1);
+  document.querySelector(".islands").append(link);
+  return link;
+});
+setupEffects();
+
 function render() {
   const lang = select.value;
   const text = catalog[lang];
@@ -32,26 +45,52 @@ function render() {
     /\s*[:：]\s*SHOAL$/,
     "",
   );
-  document.querySelector("p").textContent = text.short;
+  document.querySelector(".intro p").textContent = text.short;
   start.querySelector("span").textContent = text.play;
   start.href = "play/?world=" + world + "&lang=" + lang;
   choices.forEach((button, index) => {
     button.setAttribute("aria-pressed", String(index === world));
     button.querySelector("span").textContent = text.worlds[index];
   });
-  const src = choices[world].querySelector("img").src;
-  if (scene.src !== src) {
-    scene.src = src;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      scene.animate(
-        [
-          { opacity: 0.3, transform: "scale(1.05)" },
-          { opacity: 1, transform: "scale(1)" },
-        ],
-        { duration: 450, easing: "ease-out" },
-      );
-  }
-  window.history.replaceState(null, "", "?lang=" + lang + "&world=" + world);
+  document.querySelector(".playLink").href = start.href;
+  document.querySelector('meta[name="description"]').content = text.short;
+  document
+    .querySelectorAll("[data-copy]")
+    .forEach((el) => (el.textContent = text[el.dataset.copy]));
+  islands.forEach((link, i) => {
+    link.href = "play/?world=" + i + "&lang=" + lang;
+    link.querySelector("h3").textContent = text.worlds[i];
+    link.querySelector("p").textContent = text[keys[i]];
+  });
+  document.querySelector(".rules").replaceChildren(
+    ...[0, 2, 1].map((i) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text.rules[i];
+      return paragraph;
+    }),
+  );
+  document.querySelector(".sizes").replaceChildren(
+    ...[
+      [9, 9, 10],
+      [16, 16, 40],
+      [30, 16, 99],
+    ].map(([width, height, mines]) => {
+      const item = document.createElement("div");
+      const size = document.createElement("b");
+      size.dir = "ltr";
+      size.textContent = width + " × " + height;
+      const count = document.createElement("span");
+      count.textContent = text.mines + " · " + mines;
+      item.append(size, count);
+      return item;
+    }),
+  );
+  switchScene(scene, choices[world].querySelector("img"), world);
+  window.history.replaceState(
+    null,
+    "",
+    "?lang=" + lang + "&world=" + world + window.location.hash,
+  );
 }
 choices.forEach(
   (button, index) =>
@@ -62,3 +101,9 @@ choices.forEach(
 );
 select.onchange = render;
 render();
+// Высота разделов меняется после загрузки перевода. Восстанавливаем прямую ссылку.
+if (window.location.hash) {
+  document
+    .getElementById(window.location.hash.slice(1))
+    ?.scrollIntoView({ behavior: "instant" });
+}
