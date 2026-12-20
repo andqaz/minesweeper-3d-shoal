@@ -3,4 +3,4 @@
 set -eu
 exec "$SNAP/gpu-2404/bin/gpu-2404-provider-wrapper" \
     "$SNAP_DESKTOP_RUNTIME/command-chain/desktop-launch" \
-    "$SNAP/app/Shoal/Binaries/Linux/Shoal-Linux-Shipping" -SaveToUserDir "-UserDir=$SNAP_USER_COMMON" "$@"
+    "$SNAP/app/Shoal.sh" -SaveToUserDir "-UserDir=$SNAP_USER_COMMON" "$@"

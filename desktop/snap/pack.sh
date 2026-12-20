@@ -15,6 +15,7 @@ root=$work/root
 mkdir -p "$root/bin" "$root/meta/gui" "$root/gnome-platform" "$root/gpu-2404" "$root/data-dir"
 mv "$work/deb/opt/SHOAL" "$root/app"
 test -x "$root/app/Shoal/Binaries/Linux/Shoal-Linux-Shipping"
+test -x "$root/app/Shoal.sh"
 chmod -R u-s,g-s "$root/app"
 install -m755 "$src/start" "$root/bin/start"
 install -m644 "$icon" "$root/meta/gui/icon.png"
