@@ -1,8 +1,41 @@
 /* Декоративные эффекты витрины. Раскладка примера показывает две мины и соседние числа без запуска движка. */
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// Координаты берём с неподвижной области карточки. Наклоняется только фон,
+// поэтому ссылки не смещаются под указателем при наведении на край.
+function trackSystemCard(card) {
+  let frame;
+  function reset() {
+    window.cancelAnimationFrame(frame);
+    card.classList.remove("tracking");
+  }
+  function follow(event) {
+    if (event.pointerType === "touch" || motion.matches) return;
+    window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(() => {
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty(
+        "--pointer-x",
+        (event.clientX - bounds.left) / bounds.width,
+      );
+      card.style.setProperty(
+        "--pointer-y",
+        (event.clientY - bounds.top) / bounds.height,
+      );
+      card.classList.add("tracking");
+    });
+  }
+  card.addEventListener("pointerenter", follow);
+  card.addEventListener("pointermove", follow);
+  card.addEventListener("pointerleave", reset);
+  card.addEventListener("pointercancel", reset);
+  window.addEventListener("blur", reset);
+  motion.addEventListener("change", reset);
+}
+
 /** Подготавливает частицы и демонстрационное поле. Наблюдатель останавливает эффекты вне экрана. */
 export function setupEffects() {
+  document.querySelectorAll(".systems article").forEach(trackSystemCard);
   const dust = document.querySelector(".dust");
   for (let i = 0; i < 35; i++) {
     const mote = document.createElement("i");

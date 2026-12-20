@@ -1,5 +1,5 @@
 /* Выбор языка и мира в витрине. Подписи приходят из словаря игры и каталога магазина. */
-import { setupEffects, switchScene } from "./effects.js?v=2";
+import { setupEffects, switchScene } from "./effects.js?v=3";
 import { worldCarousel } from "./carousel.js?v=1";
 import { configureDownload } from "./download.js";
 
