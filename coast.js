@@ -1,5 +1,6 @@
 /* Выбор языка и мира в витрине. Подписи приходят из словаря игры и каталога магазина. */
 import { setupEffects, switchScene } from "./effects.js?v=2";
+import { worldCarousel } from "./carousel.js?v=1";
 import { configureDownload } from "./download.js";
 
 configureDownload();
@@ -23,7 +24,7 @@ const choices = [...document.querySelectorAll(".gallery button")];
 const scene = document.querySelector(".scene img");
 const start = document.querySelector("#start");
 const params = new window.URLSearchParams(window.location.search);
-const response = await fetch("catalog.json?v=7");
+const response = await fetch("catalog.json?v=8");
 if (!response.ok) throw new Error("Missing SHOAL catalog");
 const catalog = await response.json();
 let world = /^[0-4]$/.test(params.get("world"))
@@ -46,11 +47,13 @@ const islands = choices.map((button, i) => {
     .querySelector("#island")
     .content.firstElementChild.cloneNode(true);
   link.querySelector("img").src = button.querySelector("img").src;
+  link.style.setProperty("--art", "url(" + keys[i] + ".png)");
   link.querySelector("b").textContent = "0" + (i + 1);
   if (keys[i] === "steppe") link.classList.add("steppe");
   document.querySelector(".islands").append(link);
   return link;
 });
+const carousel = worldCarousel(islands, world);
 setupEffects();
 
 function render() {
@@ -90,6 +93,7 @@ function render() {
     link.querySelector("h3").textContent = text.worlds[i];
     link.querySelector("p").textContent = text[keys[i]];
   });
+  carousel.translate(text);
   document.querySelector(".rules").replaceChildren(
     ...[0, 2, 1].map((i) => {
       const paragraph = document.createElement("p");
@@ -124,6 +128,7 @@ choices.forEach(
   (button, index) =>
     (button.onclick = () => {
       world = index;
+      carousel.show(index);
       render();
     }),
 );

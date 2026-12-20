@@ -17,8 +17,9 @@
     />
     <link rel="icon" href="play/shoal.png" />
     <link rel="stylesheet" href="coast.css?v=4" />
-    <script src="coast.js?v=8" type="module"></script>
-    <link rel="stylesheet" href="details.css?v=8" />
+    <script src="coast.js?v=9" type="module"></script>
+    <link rel="stylesheet" href="details.css?v=9" />
+    <link rel="stylesheet" href="carousel.css?v=1" />
   </head>
   <body>
     <header>
@@ -77,23 +78,23 @@
             </aside>
           </div>
           <div class="gallery">
-            <button aria-pressed="true">
+            <button style="--order: 0" aria-pressed="true">
               <img src="bay.png" alt="" /><span>Bay</span>
             </button>
-            <button aria-pressed="false">
+            <button style="--order: 1" aria-pressed="false">
               <img src="farm.png" alt="" fetchpriority="low" /><span>Farm</span>
             </button>
-            <button aria-pressed="false">
+            <button style="--order: 2" aria-pressed="false">
               <img src="winter.png" alt="" fetchpriority="low" /><span
                 >Winter</span
               >
             </button>
-            <button aria-pressed="false">
+            <button style="--order: 3" aria-pressed="false">
               <img src="egypt.png" alt="" fetchpriority="low" /><span
                 >Egypt</span
               >
             </button>
-            <button aria-pressed="false">
+            <button style="--order: 4" aria-pressed="false">
               <img src="steppe.png" alt="" fetchpriority="low" /><span>Steppe</span>
             </button>
           </div>
@@ -120,8 +121,16 @@
         <div class="sizes"></div>
       </section>
       <section class="block" id="worlds">
-        <h2 data-copy="worldHeading"></h2>
-        <div class="islands"></div>
+        <h2 id="worldHeading" data-copy="worldHeading"></h2>
+        <div class="carousel" role="group" aria-labelledby="worldHeading">
+          <div class="islands"></div>
+          <div class="worldControls" dir="ltr">
+            <button class="previous" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="worldSteps"></div>
+            <button class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button class="rotateWorlds" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 5l12 7-12 7Z"/></svg></button>
+          </div>
+        </div>
         <template id="island">
           <a class="island"
             ><div class="photo"><img loading="lazy" alt="" /><b></b></div>

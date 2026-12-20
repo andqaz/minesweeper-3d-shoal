@@ -1,0 +1,210 @@
+/* Колода миров SHOAL. Сетка резервирует высоту самой длинной локализованной
+   карточки, а позиция относительно выбранного мира приходит из carousel.js. */
+#worlds {
+  background:
+    radial-gradient(ellipse at 50% 46%, #115061 0%, transparent 64%),
+    linear-gradient(#041720, #062833);
+  overflow: clip;
+}
+#worlds h2 {
+  text-align: center;
+}
+.islands {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(56%, 730px);
+  margin: auto;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  --near: 26%;
+  --far: 49%;
+}
+.island {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  z-index: 1;
+  transform: translateX(calc(var(--side) * var(--far))) scale(0.74)
+    rotate(calc(var(--side) * 7deg));
+  filter: brightness(0.45) saturate(0.78);
+  box-shadow: 0 18px 46px #0007;
+  transition:
+    transform 0.68s cubic-bezier(0.22, 0.76, 0.23, 1),
+    filter 0.55s,
+    border-color 0.4s,
+    z-index 0.6s;
+}
+.island[data-offset^="-"] {
+  --side: -1;
+}
+.island:not([data-offset^="-"]) {
+  --side: 1;
+}
+.island:is([data-offset="-1"], [data-offset="1"]) {
+  z-index: 2;
+  transform: translateX(calc(var(--side) * var(--near))) scale(0.87)
+    rotate(calc(var(--side) * 4deg));
+  filter: brightness(0.7);
+}
+.island[data-offset="0"] {
+  transform: translateX(0) scale(1) rotate(0deg);
+  filter: none;
+  z-index: 4;
+  border-color: #e9bc68;
+  box-shadow:
+    0 22px 50px #0009,
+    0 0 28px #ffd48515;
+  transition:
+    transform 0.72s cubic-bezier(0.19, 0.88, 0.31, 1.19),
+    filter 0.5s,
+    border-color 0.35s;
+}
+.island:not([data-offset="0"]):hover {
+  filter: brightness(0.92);
+}
+/* На задних картах оставляем изображение без обрезанных строк описания. */
+.island::before {
+  content: "";
+  position: absolute;
+  inset: -14% 0;
+  background:
+    linear-gradient(transparent 55%, #03182299),
+    var(--art) center/cover;
+  opacity: 0;
+  transition: opacity 0.42s;
+}
+.island .caption,
+.island .photo img {
+  transition:
+    opacity 0.32s,
+    transform 0.8s;
+}
+.island:not([data-offset="0"])::before {
+  opacity: 1;
+}
+.island:not([data-offset="0"]) :is(.caption, .photo img) {
+  opacity: 0;
+}
+.island:is([data-offset="1"], [data-offset="2"]) .photo b {
+  left: auto;
+  right: 18px;
+}
+.island .caption {
+  padding: clamp(20px, 2vw, 32px);
+  gap: 12px;
+}
+.island .caption p {
+  line-height: 1.5;
+}
+.island .caption strong {
+  color: #91f7e8;
+}
+.worldControls,
+.worldSteps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.worldControls {
+  margin-top: 36px;
+  gap: clamp(5px, 1vw, 15px);
+}
+.worldControls button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #68cfc77a;
+  border-radius: 50%;
+  color: #b3efe8;
+  display: grid;
+  place-items: center;
+  font: 700 15px system-ui;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.worldControls button:hover,
+.worldControls button:focus-visible {
+  color: var(--gold);
+  border-color: var(--gold);
+  transform: none;
+}
+.worldControls svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.worldSteps button {
+  background: none;
+  border-color: transparent;
+}
+.worldSteps button[aria-current="true"] {
+  background: linear-gradient(#ffe29a, #ffb84d);
+  color: #052532;
+  box-shadow: 0 0 18px #ffc55f40;
+}
+.rotateWorlds[data-paused="true"] path:first-child,
+.rotateWorlds[data-paused="false"] path:last-child {
+  display: none;
+}
+@media (min-width: 851px) and (max-height: 870px) {
+  #worlds {
+    padding-block: 36px;
+  }
+  #worlds h2 {
+    font-size: clamp(34px, 5vh, 48px);
+    margin-bottom: 24px;
+  }
+  .island .photo {
+    aspect-ratio: 2.7;
+  }
+  .island .caption {
+    padding: 20px 26px;
+    gap: 9px;
+  }
+  .worldControls {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 850px) {
+  .islands {
+    width: 73%;
+    --near: 18%;
+    --far: 31%;
+  }
+}
+@media (max-width: 600px) {
+  .islands {
+    width: 91%;
+    --near: 13%;
+    --far: 24%;
+  }
+  .island .photo {
+    aspect-ratio: 1.75;
+  }
+  .island .caption {
+    padding: 18px;
+    gap: 10px;
+  }
+  .island .caption p {
+    font-size: 15px;
+  }
+  .worldControls {
+    gap: 3px;
+    margin-inline: -14px;
+  }
+  .worldControls button {
+    width: clamp(35px, 11vw, 44px);
+    height: 42px;
+    border-radius: 12px;
+  }
+  .worldSteps button {
+    font-size: 13px;
+  }
+}
