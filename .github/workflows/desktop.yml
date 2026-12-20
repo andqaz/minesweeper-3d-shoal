@@ -1,6 +1,11 @@
-# Сборка автономных приложений из содержимого play и проверка запуска на целевой ОС.
+# РЎР±РѕСЂРєР° Р°РІС‚РѕРЅРѕРјРЅС‹С… РїСЂРёР»РѕР¶РµРЅРёР№ РёР· СЃРѕРґРµСЂР¶РёРјРѕРіРѕ play Рё РїСЂРѕРІРµСЂРєР° Р·Р°РїСѓСЃРєР° РЅР° С†РµР»РµРІРѕР№ РћРЎ.
 name: Desktop
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      mac_only:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -18,6 +23,8 @@ jobs:
           - os: macos-15-intel
             arch: x64
             platform: mac
+        exclude:
+          - platform: ${{ inputs.mac_only && 'linux' || 'none' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 18
     steps:
@@ -27,7 +34,7 @@ jobs:
           node-version: 24
       - run: npm ci --no-audit --no-fund
       - name: Package
-        run: npx --no-install electron-builder --${{ matrix.platform }} --${{ matrix.arch }} --publish never
+        run: npx --no-install electron-builder --${{ matrix.platform }} --${{ matrix.arch }} --publish never ${{ runner.os == 'macOS' && '--dir' || '' }}
       - name: Sign locally and verify Mac
         if: runner.os == 'macOS'
         run: |
@@ -35,6 +42,7 @@ jobs:
           codesign --force --deep --sign - "$bundle"
           codesign --verify --deep --strict "$bundle"
           file "$bundle/Contents/MacOS/SHOAL"
+          /usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$bundle/Contents/Info.plist" || true
           ditto -c -k --keepParent "$bundle" "SHOAL-Mac-${{ matrix.arch }}.zip"
           "$bundle/Contents/MacOS/SHOAL" --shoal-smoke
       - name: Verify Ubuntu

@@ -1,7 +1,7 @@
 /**
- * Запуск автономной сборки SHOAL для macOS и Linux.
- * Протокол открывает только файлы каталога play из подписываемой сборки.
- * Отдельного HTTP-сервера и доступа из страницы к Node.js нет.
+ * Р—Р°РїСѓСЃРє Р°РІС‚РѕРЅРѕРјРЅРѕР№ СЃР±РѕСЂРєРё SHOAL РґР»СЏ macOS Рё Linux.
+ * РџСЂРѕС‚РѕРєРѕР» РѕС‚РєСЂС‹РІР°РµС‚ С‚РѕР»СЊРєРѕ С„Р°Р№Р»С‹ РєР°С‚Р°Р»РѕРіР° play РёР· РїРѕРґРїРёСЃС‹РІР°РµРјРѕР№ СЃР±РѕСЂРєРё.
+ * РћС‚РґРµР»СЊРЅРѕРіРѕ HTTP-СЃРµСЂРІРµСЂР° Рё РґРѕСЃС‚СѓРїР° РёР· СЃС‚СЂР°РЅРёС†С‹ Рє Node.js РЅРµС‚.
  */
 const {
   app,
@@ -34,8 +34,10 @@ if (smoke) {
       path.join(app.getPath("temp"), "shoal-test-"),
     ),
   );
-  app.commandLine.appendSwitch("enable-unsafe-swiftshader");
-  app.commandLine.appendSwitch("use-angle", "swiftshader");
+  if (process.platform === "linux") {
+    app.commandLine.appendSwitch("enable-unsafe-swiftshader");
+    app.commandLine.appendSwitch("use-angle", "swiftshader");
+  }
   setTimeout(() => app.exit(2), 60000).unref();
 }
 
@@ -80,6 +82,10 @@ async function start() {
       win.setFullScreen(!win.isFullScreen());
     }
   });
+  if (smoke)
+    win.webContents.on("console-message", (_event, details) =>
+      console.log(details.message),
+    );
   await win.loadURL("shoal://game/index.html");
   if (smoke) await require("./smoke.cjs")(win);
 }
