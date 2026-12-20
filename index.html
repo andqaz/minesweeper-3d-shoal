@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Главная страница SHOAL. Галерея выбирает мир для запуска браузерной игры. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#051b24" />
+    <title>Minesweeper 3D: SHOAL</title>
+    <meta
+      name="description"
+      content="Play Minesweeper in four animated 3D worlds. Learn with an interactive tutorial, design your own board or beat your best time."
+    />
+    <meta property="og:title" content="Minesweeper 3D: SHOAL" />
+    <meta
+      property="og:image"
+      content="https://andqaz.github.io/minesweeper-3d-shoal/bay.png"
+    />
+    <link rel="icon" href="play/shoal.png" />
+    <link rel="stylesheet" href="coast.css" />
+    <script src="coast.js" type="module"></script>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <img src="bay.png" alt="" fetchpriority="high" />
+    </div>
+    <header>
+      <div class="brand">
+        <img src="play/shoal.png" alt="" width="52" height="52" /><b>SHOAL</b>
+      </div>
+      <label>
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18" />
+        </svg>
+        <select aria-label="Language">
+          <option>English</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <div class="intro">
+        <div id="genre">Minesweeper 3D</div>
+        <h1>SHOAL</h1>
+        <p>
+          Play classic Minesweeper in 3D. Open every safe square and flag the
+          ones you think hide mines.
+        </p>
+        <div class="actions">
+          <a id="start" href="play/"
+            ><svg viewBox="0 0 24 24">
+              <path d="M6 4L20 12L6 20Z" fill="currentColor" /></svg
+            ><span>Play</span></a
+          >
+          <a
+            id="download"
+            href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+            </svg>
+            <span>Windows x64</span>
+          </a>
+        </div>
+      </div>
+      <div class="gallery">
+        <button aria-pressed="true">
+          <img src="bay.png" alt="" /><span>Bay</span>
+        </button>
+        <button aria-pressed="false">
+          <img src="farm.png" alt="" fetchpriority="low" /><span>Farm</span>
+        </button>
+        <button aria-pressed="false">
+          <img src="winter.png" alt="" fetchpriority="low" /><span>Winter</span>
+        </button>
+        <button aria-pressed="false">
+          <img src="egypt.png" alt="" fetchpriority="low" /><span>Egypt</span>
+        </button>
+      </div>
+    </main>
+    <footer dir="ltr">
+      <span>© 2026 Andrey Komarov</span>
+      <a href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest"
+        >v1.0.0</a
+      >
+      <a href="https://github.com/andqaz/minesweeper-3d-shoal">GitHub ↗</a>
+    </footer>
+  </body>
+</html>

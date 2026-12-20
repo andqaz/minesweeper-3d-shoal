@@ -1,0 +1,585 @@
+/* Адаптивное поле с отдельными зонами управления для мыши и касаний. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #071f29;
+  color: #effcf6;
+  font: 600 clamp(13px, 2vw, 18px) system-ui;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100dvh;
+}
+header,
+footer,
+section,
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+}
+header,
+footer {
+  padding-inline: max(10px, 3vw);
+}
+strong,
+h2 {
+  letter-spacing: 0.16em;
+  color: #ffcd76;
+}
+main {
+  position: relative;
+  min-height: 0;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  width: 100%;
+  height: 100%;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: none;
+  border-radius: 9px;
+  background: #174151;
+  color: inherit;
+  padding: 11px 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+button:hover,
+.active {
+  background: #267869;
+  color: #ffe2a0;
+}
+dialog {
+  color: inherit;
+  background: #092733;
+  padding: 20px;
+  border: 1px solid #36717d;
+  border-radius: 18px;
+  width: min(400px, 97vw);
+}
+dialog::backdrop {
+  background: #00121dad;
+}
+input,
+select {
+  width: 120px;
+}
+section button {
+  flex: 1;
+  padding-inline: 4px;
+}
+h2 {
+  text-align: center;
+}
+@media (max-height: 500px) {
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  h2,
+  section {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  dialog {
+    padding: 6px;
+  }
+}
+/* Навигация в форме латунных табличек и смена разделов поверх игрового мира. */
+[hidden] {
+  display: none !important;
+}
+dialog {
+  border: 1px solid #c29654;
+  border-radius: 0;
+  box-shadow:
+    0 18px 60px #0009,
+    inset 0 0 0 5px #061820;
+  padding: 26px;
+  background: #071f2bf9;
+  max-height: 94dvh;
+  scrollbar-width: thin;
+}
+dialog[data-page="home"] {
+  margin-inline: 6vw auto;
+}
+dialog::backdrop {
+  background: #00121d7a;
+}
+dialog[data-page="home"]::backdrop {
+  background: #00121d38;
+}
+dialog > * {
+  animation: rise 0.24s ease-out;
+}
+nav {
+  text-align: center;
+}
+nav button,
+article button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+button {
+  border-radius: 0;
+  position: relative;
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+  border-block: 1px solid #478083;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    transform 0.14s;
+  background: linear-gradient(#164052 50%, #12374a 50%);
+}
+button:hover,
+button:focus-visible {
+  background: #20615e;
+  color: #ffe6ae;
+  border-color: #ffc474;
+  transform: translateY(-2px);
+}
+button:active {
+  transform: translateY(2px);
+}
+nav button {
+  animation: enter 0.27s ease-out backwards;
+}
+nav button:nth-of-type(3) {
+  animation-delay: 0.05s;
+}
+nav button:nth-of-type(4) {
+  animation-delay: 0.09s;
+}
+nav button:nth-of-type(5) {
+  animation-delay: 0.13s;
+}
+nav button:nth-of-type(6) {
+  animation-delay: 0.17s;
+}
+.primary,
+#resume,
+.active {
+  background: linear-gradient(#ffda8a, #e9a646);
+  color: #122734;
+  border-color: #ffde98;
+}
+nav h1 {
+  margin: 0.1em auto;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  font-size: clamp(34px, 4vw, 48px);
+  color: #ffce7c;
+}
+nav p {
+  color: #83cbbe;
+  font-size: 14px;
+  margin: 4px 0 24px;
+}
+.compass {
+  margin: auto;
+  border: 2px dotted #e5b056;
+  color: #e5b056;
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  font-size: 46px;
+  line-height: 50px;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+#layout,
+table {
+  width: 100%;
+  text-align: center;
+}
+table {
+  margin: 24px 0 42px;
+}
+td,
+th {
+  padding: 8px 2px;
+}
+th {
+  color: #f2ce86;
+}
+article p {
+  line-height: 1.5;
+  font-weight: 400;
+}
+input[type="checkbox"] {
+  width: 24px;
+  min-height: 24px;
+  accent-color: #edb867;
+}
+#resetView {
+  font-size: 0.88em;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(38deg);
+  }
+}
+@media (max-width: 640px) {
+  dialog[data-page="home"] {
+    margin: auto;
+  }
+  dialog {
+    width: 94vw;
+    padding: 18px;
+  }
+  footer button {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Пиктограммы команд и предпросмотр текущей диорамы. */
+
+#worlds {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-top: 12px;
+}
+#worlds button {
+  clip-path: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #8accc6;
+  font-size: 14px;
+  padding: 6px 0;
+  background: none;
+  min-height: 36px;
+  margin: 0;
+}
+#worlds button::after {
+  display: none;
+}
+#worlds button:is(:hover, :focus-visible, .selected) {
+  color: #ffcd74;
+  border-bottom-color: #ffcd74;
+}
+nav > button:is(.primary, #resume):not(:hover) {
+  background: linear-gradient(#ffda8a, #e9a646);
+  color: #122734;
+}
+
+dialog {
+  background: linear-gradient(155deg, #103842fa, #061d29fa 46%, #091823fa);
+  border-color: #eab261;
+  box-shadow:
+    0 20px 60px #000a,
+    inset 0 0 0 5px #061820,
+    inset 0 0 0 6px #98733966;
+}
+@media (max-height: 625px) {
+  nav > button {
+    margin: 5px 0;
+    min-height: 37px;
+    padding-block: 7px;
+  }
+  .compass {
+    display: none;
+  }
+  nav p {
+    margin-bottom: 10px;
+  }
+}
+
+/* Учебная панель занимает собственную строку, оставляя поле доступным для касаний. */
+body.training {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+#lesson {
+  text-align: center;
+  padding: 8px 10px 12px;
+  position: relative;
+  background: linear-gradient(120deg, #0b2e3b, #103c41);
+  font-size: clamp(14px, 1.6vw, 18px);
+}
+#lesson b {
+  color: #83ebd7;
+  margin-right: 1em;
+  font-size: 0.85em;
+}
+#lesson strong {
+  letter-spacing: 0.02em;
+}
+#lesson p {
+  margin: 5px 0;
+  font-weight: 500;
+}
+#lesson small {
+  display: block;
+  color: #ffcf80;
+  font-size: 1em;
+}
+#lesson .mistake {
+  color: #ffab8e;
+}
+#lesson progress {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 4px;
+  accent-color: #ffc260;
+}
+#guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#guide [data-role="1"] {
+  opacity: 0.29;
+}
+#guide [data-role="2"] {
+  opacity: 0.83;
+}
+#guide [data-role="3"] {
+  animation: targetPulse 1.65s ease-in-out infinite;
+}
+@keyframes targetPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    filter: brightness(0.96);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.21);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #guide [data-role="3"] {
+    animation: none;
+  }
+}
+@media (max-height: 750px) {
+  nav > button {
+    margin: 5px 0;
+    padding-block: 7px;
+    min-height: 36px;
+  }
+}
+@media (max-height: 480px) {
+  .training :is(header, footer) {
+    padding-block: 1px;
+  }
+  .training button {
+    min-height: 32px;
+    padding-block: 5px;
+  }
+  #lesson {
+    padding: 3px 4px 6px;
+    font-size: 13px;
+  }
+  #lesson p {
+    margin: 2px 0;
+  }
+}
+
+#preferences,
+#audio {
+  text-align: center;
+}
+#preferences [data-page="home"] {
+  margin-top: 24px;
+}
+#audio label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px;
+  text-align: start;
+  margin: 14px 0;
+}
+#audio span {
+  color: #ffce7c;
+  text-align: end;
+  grid-column: 2;
+  grid-row: 1;
+}
+#audio input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 30px;
+  padding: 0;
+  accent-color: #ffbd5d;
+  cursor: pointer;
+}
+#graphics label {
+  padding-inline: 2px;
+}
+#graphics select {
+  padding-inline: 8px;
+}
+
+/* Выбор языка и выходные данные на главном экране. */
+#credits {
+  position: fixed;
+  inset: auto max(2.5vh, env(safe-area-inset-right))
+    max(1.5vh, env(safe-area-inset-bottom)) auto;
+  text-align: right;
+  font-size: clamp(10px, min(1.65vh, 0.95vw), 15px);
+  line-height: 1.38;
+  text-shadow:
+    -1px 0 1px #03111dec,
+    1px 0 1px #03111dec,
+    0 -1px 1px #03111dec,
+    0 1px 1px #03111dec;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#version {
+  color: #ffd384;
+  font-size: 1.08em;
+}
+dialog[data-page="languages"] {
+  width: min(675px, 96vw);
+}
+#languages {
+  text-align: center;
+}
+#languages h2 {
+  letter-spacing: normal;
+  margin: 10px 0 18px;
+}
+#locales {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#locales button {
+  margin: 0;
+  min-height: 42px;
+  padding: 6px 3px;
+  overflow-wrap: anywhere;
+}
+#locales [aria-pressed="true"] {
+  background: #ffca78;
+  color: #102e36;
+}
+#languageBack {
+  margin: 20px auto 0;
+  max-width: 220px;
+}
+#controls dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 0.86em;
+}
+#controls dt {
+  color: #8bdacc;
+}
+#controls dd {
+  margin: 0;
+  text-align: end;
+}
+#home p {
+  letter-spacing: normal;
+}
+#worlds button {
+  overflow-wrap: anywhere;
+}
+nav > button {
+  padding-inline: 16%;
+}
+:lang(ar),
+:lang(ur),
+:lang(hi),
+:lang(bn) {
+  letter-spacing: normal;
+}
+@media (max-width: 740px) {
+  #credits {
+    font-size: clamp(8px, 2.35vw, 12px);
+  }
+  dialog[data-page="home"] {
+    max-height: calc(100dvh - 60px);
+    margin: 8px auto 50px;
+  }
+  #locales {
+    gap: 5px;
+  }
+  #locales button {
+    font-size: clamp(11px, 3.4vw, 16px);
+  }
+  dialog[data-page="languages"] {
+    padding: 12px;
+  }
+  footer button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Сцена заполняет место скрытых игровых кнопок под подписью меню. */
+body:has(dialog[open]:not(#summary)) > main {
+  position: fixed;
+  inset: 0;
+}
+body:has(dialog[open]:not(#summary)) > :is(header, footer) {
+  visibility: hidden;
+}
+@media (max-width: 740px) {
+  dialog[data-page="home"] {
+    margin: auto;
+    bottom: 42px;
+  }
+}
+@font-face {
+  font-family: ShoalBengali;
+  src: url("notosansbengali.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: ShoalHindi;
+  src: url("notosansdevanagari.ttf") format("truetype");
+  font-display: swap;
+}
+:lang(bn) {
+  font-family: ShoalBengali, system-ui, sans-serif;
+}
+:lang(hi) {
+  font-family: ShoalHindi, system-ui, sans-serif;
+}

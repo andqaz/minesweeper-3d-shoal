@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- Оболочка браузерной версии. Элементы управления подключает game.js. -->
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="shoal.png" /><title>SHOAL · Сапёр</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="emblems.css" />
+  <link rel="stylesheet" href="results.css" />
+  <body>
+    <header>
+      <strong>SHOAL</strong
+      ><output
+        ><span id="mineCount" data-icon="mine"></span
+        ><span id="gameTime" data-icon="clock" dir="ltr"></span></output
+      ><button id="settings">Меню</button>
+    </header>
+    <aside id="lesson" hidden aria-live="polite">
+      <b></b><strong></strong>
+      <p></p>
+      <small></small><progress max="1"></progress>
+    </aside>
+    <main>
+      <canvas aria-label="Минное поле"></canvas
+      ><svg id="guide" aria-hidden="true"></svg>
+    </main>
+    <footer>
+      <button id="flag">Флаг</button
+      ><button id="resetView" role="status">Сброс камеры</button
+      ><button id="again">Заново</button>
+    </footer>
+    <div id="credits" hidden>
+      <div id="version"></div>
+      <div dir="ltr">
+        Copyright (C) 2026, Andrey Komarov. All Right Reserved.
+      </div>
+    </div>
+    <dialog>
+      <article id="languages" hidden>
+        <img src="shoal.png" width="68" height="68" alt="SHOAL" />
+        <h2>Выберите язык</h2>
+        <div id="locales" dir="ltr"></div>
+        <button id="languageBack" data-page="preferences" data-icon="back">
+          Назад
+        </button>
+      </article>
+      <nav id="home">
+        <div class="compass" aria-hidden="true">✧</div>
+        <h1>SHOAL</h1>
+        <p>Сапёр</p>
+        <button id="resume" hidden data-icon="play">Продолжить</button>
+        <button id="new" data-page="field" data-icon="flag">Новая игра</button>
+        <button id="learn" data-icon="book">Обучение</button>
+        <button data-page="records" data-icon="cup">Таблица рекордов</button>
+        <button data-page="preferences" data-icon="gear">Настройки</button>
+        <button data-page="quit" data-icon="exit">Выход</button>
+        <div id="worlds">
+          <button data-icon="bay">Бухта</button
+          ><button data-icon="farm">Ферма</button
+          ><button data-icon="snow">Зима</button
+          ><button data-icon="dunes">Египет</button>
+        </div>
+      </nav>
+      <form id="field" hidden>
+        <h2>Новое поле</h2>
+        <section>
+          <button type="button">9 × 9</button
+          ><button type="button">16 × 16</button
+          ><button type="button">30 × 16</button>
+        </section>
+        <div class="adjust">
+          <label for="field-width">Ширина</label>
+          <button
+            type="button"
+            data-step="-1"
+            aria-label="−"
+            aria-controls="field-width"
+          ></button>
+          <input
+            id="field-width"
+            type="number"
+            required
+            min="5"
+            max="40"
+            value="9"
+          />
+          <button
+            type="button"
+            data-step="1"
+            aria-label="+"
+            aria-controls="field-width"
+          ></button>
+        </div>
+        <div class="adjust">
+          <label for="field-height">Высота</label>
+          <button
+            type="button"
+            data-step="-1"
+            aria-label="−"
+            aria-controls="field-height"
+          ></button>
+          <input
+            id="field-height"
+            type="number"
+            required
+            min="5"
+            max="30"
+            value="9"
+          />
+          <button
+            type="button"
+            data-step="1"
+            aria-label="+"
+            aria-controls="field-height"
+          ></button>
+        </div>
+        <div class="adjust">
+          <label for="field-mines">Мины</label>
+          <button
+            type="button"
+            data-step="-1"
+            aria-label="−"
+            aria-controls="field-mines"
+          ></button>
+          <input
+            id="field-mines"
+            type="number"
+            required
+            min="1"
+            max="72"
+            value="10"
+          />
+          <button
+            type="button"
+            data-step="1"
+            aria-label="+"
+            aria-controls="field-mines"
+          ></button>
+        </div>
+        <label
+          >Мир<select>
+            <option>Пирс</option>
+            <option>Ферма</option>
+            <option>Зима</option>
+            <option>Египет</option>
+          </select></label
+        >
+        <section>
+          <button type="button" id="close" data-icon="back">Назад</button
+          ><button class="active" data-icon="play">Играть</button>
+        </section>
+      </form>
+      <article id="preferences" hidden>
+        <div class="compass" aria-hidden="true">✧</div>
+        <h2>Настройки</h2>
+        <button data-page="graphics" data-icon="screen">Графика</button>
+        <button data-page="audio" data-icon="audio">Звук и музыка</button>
+        <button data-page="controls" data-icon="pad">Управление</button>
+        <button data-page="languages" data-icon="globe">Язык</button>
+        <button data-page="home" data-icon="back">Назад</button>
+      </article>
+      <article id="audio" hidden>
+        <h2>Звук и музыка</h2>
+        <label
+          >Музыка<input type="range" min="0" max="100" id="music" /><span></span
+        ></label>
+        <label
+          >Эффекты<input
+            type="range"
+            min="0"
+            max="100"
+            id="effects" /><span></span
+        ></label>
+        <label
+          >Окружение<input
+            type="range"
+            min="0"
+            max="100"
+            id="environment" /><span></span
+        ></label>
+        <button data-page="preferences" data-icon="back">Назад</button>
+      </article>
+      <article id="graphics" hidden>
+        <h2>Графика</h2>
+        <label>Полный экран<input type="checkbox" id="fullscreen" /></label>
+        <label
+          >Длинная сторона<select id="pixels">
+            <option value="0">Авто</option>
+            <option value="960">960 px</option>
+            <option value="1280">1280 px</option>
+            <option value="1600">1600 px</option>
+            <option value="1920">1920 px</option>
+            <option value="2560">2560 px</option>
+            <option value="3840">3840 px</option>
+          </select></label
+        >
+        <label
+          >Масштаб рендера<select id="quality">
+            <option value="0.65">65%</option>
+            <option value=".85">85%</option>
+            <option value="1" selected>100%</option>
+          </select></label
+        >
+        <label
+          >Кадров в секунду<select id="fps">
+            <option>30</option>
+            <option selected>60</option>
+            <option value="0">Без лимита</option>
+          </select></label
+        >
+        <label>Тени<input type="checkbox" id="shadow" checked /></label>
+        <label>Тряска камеры<input type="checkbox" id="shake" checked /></label>
+        <button data-page="preferences" data-icon="back">Назад</button>
+      </article>
+      <article id="records" hidden>
+        <h2>Таблица рекордов</h2>
+        <select id="layout" aria-label="Параметры поля"></select>
+        <table>
+          <thead>
+            <tr>
+              <th>Место</th>
+              <th>Дата</th>
+              <th>Время</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button data-page="home" data-icon="back">Назад</button>
+      </article>
+      <article id="controls" hidden>
+        <h2>Управление</h2>
+        <dl></dl>
+        <button data-page="preferences" data-icon="back">Назад</button>
+      </article>
+      <article id="quit" hidden>
+        <h2>Выйти из игры?</h2>
+        <p>Рекорды и настройки сохранятся</p>
+        <button id="exit" data-icon="exit">Выйти</button
+        ><button data-page="home" data-icon="cancel">Отмена</button>
+      </article>
+    </dialog>
+    <div id="flagWarning" role="status" hidden></div>
+    <dialog id="summary" aria-labelledby="outcome">
+      <div class="medal" aria-hidden="true"></div>
+      <h2 id="outcome"></h2>
+      <p id="boardSize"></p>
+      <dl>
+        <dt id="timeLabel"></dt>
+        <dd id="timeValue"></dd>
+        <dt id="openedLabel"></dt>
+        <dd id="openedValue" dir="ltr"></dd>
+        <dt id="correctLabel"></dt>
+        <dd id="correctValue" dir="ltr"></dd>
+      </dl>
+      <div class="resultActions">
+        <button id="retry" class="active" autofocus></button>
+        <button id="inspect" data-icon="screen">Посмотреть поле</button>
+        <button id="summaryMenu" data-icon="menu">В меню</button>
+      </div>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

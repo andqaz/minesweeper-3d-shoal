@@ -1,0 +1,220 @@
+/* Итоги партии в стиле морского меню. Окно не изменяет размер поля за ним. */
+#summary {
+  --accent: #ffcf6e;
+  width: min(94vw, 456px);
+  text-align: center;
+  padding: clamp(20px, 5dvh, 42px) clamp(22px, 5vw, 50px);
+  background: radial-gradient(ellipse at 50% 8%, #164652, #091f2c 53%, #071a24);
+}
+#summary.loss {
+  --accent: #ff9966;
+}
+#summary[open] {
+  animation: rise 0.32s ease-out;
+}
+body:has(#finale) #summary::backdrop {
+  background: transparent;
+}
+#summary::backdrop {
+  background: #010b198c;
+}
+#summary .medal {
+  margin: 6px auto 20px;
+  width: clamp(54px, 10vh, 80px);
+  aspect-ratio: 1;
+  position: relative;
+  background: url(emblems.png) 60% 0 /600% 500% no-repeat;
+  filter: drop-shadow(0 0 12px #ffcb6250);
+}
+#summary.loss .medal {
+  background-position: 100% 100%;
+}
+#summary .medal::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 3px dotted var(--accent);
+  animation: spinMedal 55s linear infinite;
+}
+@keyframes spinMedal {
+  to {
+    transform: rotate(1turn);
+  }
+}
+#summary h2 {
+  color: var(--accent);
+  letter-spacing: normal;
+  margin: 0;
+  font-size: 1.65em;
+}
+#summary p {
+  color: #95dbd1;
+  margin: 0.38em 0 1em;
+}
+#summary dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0 auto 20px;
+}
+#summary :is(dt, dd) {
+  padding: 0.52em 0;
+  border-top: 1px solid #31515d;
+}
+#summary dt {
+  text-align: start;
+  padding-inline-end: 10px;
+}
+#summary dd {
+  margin: 0;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#summary button {
+  width: 100%;
+  margin: 5px 0;
+}
+#summary .resultActions {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+#flagWarning {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: #0c2430ed;
+  color: #ffdb93;
+  border: 1px solid #df8745;
+  border-radius: 9px;
+  text-align: center;
+  width: max-content;
+  max-width: 92vw;
+  padding: 10px 18px;
+  pointer-events: none;
+  animation: warnFade 2.2s ease-out;
+}
+#mineCount.limit {
+  color: #ff895d;
+  animation: shakeCount 0.52s ease-out;
+}
+@keyframes shakeCount {
+  15%,
+  45% {
+    transform: translateX(-6px) scale(1.08);
+  }
+  30%,
+  60% {
+    transform: translateX(6px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
+@keyframes warnFade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  88% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #summary[open],
+  #summary .medal::after,
+  #mineCount.limit,
+  #flagWarning {
+    animation: none;
+  }
+}
+@media (max-height: 620px) and (min-width: 600px) {
+  #summary[open] {
+    width: min(94vw, 740px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: center;
+    padding: 20px 26px;
+  }
+  #summary > :not(.resultActions) {
+    grid-column: 1;
+  }
+  #summary .resultActions {
+    grid-area: 1 / 2 / 5 / 3;
+  }
+  #summary .medal {
+    margin: 6px auto 12px;
+    width: clamp(42px, 12dvh, 66px);
+  }
+  #summary h2 {
+    font-size: 1.35em;
+  }
+  #summary p {
+    margin: 4px auto 8px;
+  }
+  #summary dl {
+    width: 100%;
+    margin: 0;
+  }
+}
+/* Салют не участвует в раскладке и не перехватывает жесты. */
+#finale {
+  position: fixed;
+  z-index: 4;
+  pointer-events: none;
+}
+#summary.record h2::before {
+  display: block;
+  content: "✦   " attr(data-record) "   ✦";
+  margin: 0 auto 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 24px;
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+  font-size: 0.65em;
+  color: #4a2409;
+  background: linear-gradient(
+    112deg,
+    #df8f2f 0%,
+    #ffd668 37%,
+    #fff8c8 50%,
+    #ffd668 63%,
+    #df8f2f 100%
+  );
+  background-size: 220% 100%;
+  animation: ribbon 3s ease-in-out infinite alternate;
+}
+@keyframes ribbon {
+  to {
+    background-position: 100% 0;
+  }
+}
+#summary.loss[open] .medal {
+  animation: impactBadge 0.7s ease-out;
+}
+@keyframes impactBadge {
+  0% {
+    transform: translateY(-16px) scale(1.34);
+    opacity: 0;
+  }
+  42% {
+    transform: translateY(5px) scale(0.92);
+    opacity: 1;
+  }
+  67% {
+    transform: translateY(-2px) scale(1.05);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #summary.record h2::before,
+  #summary.loss[open] .medal {
+    animation: none;
+  }
+}

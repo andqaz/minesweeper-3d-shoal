@@ -1,0 +1,335 @@
+/* Оформление витрины SHOAL. Сцены из игры остаются видимыми за текстом и выбором мира. */
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --gold: #ffcf74;
+  --pad: clamp(22px, 6vw, 120px);
+}
+body {
+  margin: 0;
+  background: #031822;
+  color: #f6f8ed;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.scene,
+.scene::after {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.scene {
+  left: 19%;
+  isolation: isolate;
+}
+.scene img {
+  position: absolute;
+  width: 100%;
+  height: 114%;
+  top: -7%;
+  object-fit: cover;
+  object-position: 50% center;
+  z-index: -2;
+}
+.scene::after {
+  content: "";
+  background:
+    linear-gradient(90deg, #031822 19%, #031822ea 30%, #03182225 64%),
+    linear-gradient(0deg, #031822 0%, #031822bd 15%, transparent 51%, #03182280);
+}
+header,
+footer,
+.brand,
+label,
+.actions,
+a,
+.gallery,
+#genre {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  padding: 24px var(--pad);
+  gap: 20px;
+}
+header {
+  justify-content: space-between;
+  direction: ltr;
+}
+.brand {
+  gap: 14px;
+  letter-spacing: 0.26em;
+  color: var(--gold);
+  font-size: 19px;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+label {
+  gap: 8px;
+  background: #04202ae8;
+  border: 1px solid #c5f7ed59;
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: #a0e9db;
+}
+select {
+  color: white;
+  background: #04202a;
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  max-width: 39vw;
+}
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 44px;
+  padding: 3vh var(--pad);
+  direction: ltr;
+}
+.intro {
+  width: min(44vw, 620px);
+}
+#genre {
+  gap: 16px;
+  color: var(--gold);
+  font-size: clamp(16px, 1.45vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+#genre::before {
+  content: "";
+  height: 2px;
+  width: 48px;
+  background: var(--gold);
+}
+h1 {
+  margin: 0.08em 0;
+  font:
+    bold clamp(78px, 9vw, 158px)/1.04 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  background: linear-gradient(#fff6d2 10%, #ffd677 60%, #da8737);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px #552e14) drop-shadow(0 9px 15px #00131a);
+}
+p {
+  font-size: clamp(17px, 1.45vw, 24px);
+  line-height: 1.55;
+  max-width: 25em;
+  text-wrap: pretty;
+  text-shadow: 0 2px 5px #001319;
+  margin: 22px 0 30px;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.actions {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.actions a {
+  font-weight: 750;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  justify-content: center;
+  background: #103944ed;
+  border: 1px solid #8cdad2;
+  color: white;
+  box-shadow: 0 4px #05212b;
+  transition: transform 0.2s;
+}
+#start {
+  color: #152730;
+  background: linear-gradient(#ffdd8e, #ffb949);
+  border-color: #ffe8ae;
+  box-shadow: 0 4px #99541b;
+  min-width: 160px;
+}
+.actions a:hover,
+button:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.1);
+}
+.gallery {
+  gap: clamp(10px, 1.5vw, 28px);
+  width: min(100%, 950px);
+}
+button {
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #abcfc94d;
+  background: #0a2731;
+  padding: 0;
+  border-radius: 14px;
+  aspect-ratio: 1.86;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+  color: white;
+  font: 700 clamp(13px, 1.25vw, 20px) system-ui;
+}
+button img {
+  position: absolute;
+  inset: -9% 0;
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+}
+button span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, #001721ed 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 7% 9%;
+  text-shadow: 0 2px 5px black;
+}
+button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 20px #ffc85736;
+}
+button[aria-pressed="true"]::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 10%;
+  bottom: 20%;
+  background: var(--gold);
+}
+:focus-visible {
+  outline: 3px solid #85ffef;
+  outline-offset: 4px;
+}
+footer {
+  color: #b3ced2;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+footer span {
+  margin-right: auto;
+}
+footer a:hover {
+  color: var(--gold);
+}
+:root[dir="rtl"] .intro {
+  direction: rtl;
+}
+:root[dir="rtl"] #genre {
+  letter-spacing: normal;
+}
+@media (max-width: 920px) {
+  .scene {
+    left: 0;
+  }
+  .scene::after {
+    background:
+      linear-gradient(90deg, #031822f7, #031822a8 46%, transparent),
+      linear-gradient(0deg, #031822, transparent);
+  }
+  .intro {
+    width: 65vw;
+  }
+  button {
+    aspect-ratio: 1.5;
+  }
+}
+@media (max-width: 670px) {
+  .scene {
+    height: 54svh;
+    min-height: 345px;
+    position: absolute;
+  }
+  .scene::after {
+    position: absolute;
+    background: linear-gradient(
+      #031822a6,
+      transparent 28%,
+      #03182230 48%,
+      #031822 99%
+    );
+  }
+  header {
+    padding-block: 16px;
+  }
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+  .brand {
+    font-size: 14px;
+    gap: 8px;
+  }
+  label {
+    padding: 6px 9px;
+    font-size: 14px;
+  }
+  main {
+    padding-top: max(150px, 24svh);
+    gap: 35px;
+  }
+  .intro {
+    width: 100%;
+  }
+  h1 {
+    font-size: 21vw;
+  }
+  p {
+    margin: 15px 0 22px;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .actions a,
+  #start {
+    padding: 13px 9px;
+    flex: auto;
+    min-width: 0;
+    gap: 7px;
+    font-size: 15px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  button {
+    aspect-ratio: 1.9;
+    font-size: 16px;
+  }
+  footer {
+    font-size: 12px;
+    gap: 10px;
+    padding-block: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
