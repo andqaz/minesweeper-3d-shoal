@@ -17,8 +17,8 @@
     />
     <link rel="icon" href="play/shoal.png" />
     <link rel="stylesheet" href="coast.css?v=3" />
-    <script src="coast.js?v=5" type="module"></script>
-    <link rel="stylesheet" href="details.css?v=5" />
+    <script src="coast.js?v=7" type="module"></script>
+    <link rel="stylesheet" href="details.css?v=7" />
   </head>
   <body>
     <header>
@@ -105,6 +105,9 @@
           <div>
             <h2 data-copy="about"></h2>
             <div class="rules"></div>
+            <a class="lessonPreview" target="_blank" rel="noopener">
+              <img loading="lazy" width="1920" height="1080" alt="" />
+            </a>
           </div>
           <div class="demonstration" aria-hidden="true">
             <div class="dial"></div>
@@ -116,6 +119,19 @@
       <section class="block" id="worlds">
         <h2 data-copy="worldHeading"></h2>
         <div class="islands"></div>
+        <a class="island steppe" href="#specs">
+          <div class="photo">
+            <img loading="lazy" src="steppe.png" alt="" /><b>05</b>
+          </div>
+          <div class="caption">
+            <h3 data-copy="steppeName"></h3>
+            <p data-copy="steppe"></p>
+            <strong
+              ><span data-copy="download"></span>
+              <bdi>Windows · Linux</bdi> ↓</strong
+            >
+          </div>
+        </a>
         <template id="island">
           <a class="island"
             ><div class="photo"><img loading="lazy" alt="" /><b></b></div>
@@ -149,14 +165,14 @@
                 data-build="winX64"
                 data-platform="Windows x64"
                 href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip"
-                >↓ x64 ZIP · 324 MB</a
+                >↓ x64 ZIP · 346 MB</a
               >
               <a
                 class="downloadLink"
                 data-build="winArm"
                 data-platform="Windows ARM64"
                 href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip"
-                >↓ ARM64 ZIP · 306 MB</a
+                >↓ ARM64 ZIP · 328 MB</a
               >
             </div>
           </article>
@@ -183,19 +199,19 @@
                 data-build="deb"
                 data-platform="Ubuntu / Debian · DEB"
                 href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb"
-                >↓ Ubuntu DEB · 367 MB</a
+                >↓ Ubuntu DEB · 388 MB</a
               >
               <a
                 class="downloadLink"
                 data-build="linux"
                 data-platform="Linux x86_64"
                 href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz"
-                >↓ Linux TAR.GZ · 404 MB</a
+                >↓ Linux TAR.GZ · 425 MB</a
               >
               <a
                 class="downloadLink"
-                href="https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.0-native.2/minesweeper-3d-shoal_1.0.0-2_amd64.snap"
-                >↓ Snap · 377 MB</a
+                href="https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.1/minesweeper-3d-shoal_1.0.1_amd64.snap"
+                >↓ Snap · 397 MB</a
               >
             </div>
           </article>
@@ -223,7 +239,7 @@
       <span>© 2026 Andrey Komarov</span>
       <a href="license.html" data-copy="licenseLabel">License</a>
       <a href="https://github.com/andqaz/minesweeper-3d-shoal/releases/latest"
-        >v1.0.0</a
+        >v1.0.1</a
       >
       <a href="https://github.com/andqaz/minesweeper-3d-shoal">GitHub ↗</a>
     </footer>

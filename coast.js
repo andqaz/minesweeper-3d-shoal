@@ -23,7 +23,7 @@ const choices = [...document.querySelectorAll(".gallery button")];
 const scene = document.querySelector(".scene img");
 const start = document.querySelector("#start");
 const params = new window.URLSearchParams(window.location.search);
-const response = await fetch("catalog.json?v=4");
+const response = await fetch("catalog.json?v=6");
 if (!response.ok) throw new Error("Missing SHOAL catalog");
 const catalog = await response.json();
 let world = /^[0-3]$/.test(params.get("world"))
@@ -55,6 +55,11 @@ setupEffects();
 function render() {
   const lang = select.value;
   const text = catalog[lang];
+  const preview = document.querySelector(".lessonPreview");
+  preview.href = "lessons/" + lang + ".webp";
+  const shot = preview.querySelector("img");
+  shot.src = preview.href;
+  shot.alt = text.about;
   document.documentElement.lang = lang;
   document.documentElement.dir = ["ar", "ur"].includes(lang) ? "rtl" : "ltr";
   document.title = text.title;

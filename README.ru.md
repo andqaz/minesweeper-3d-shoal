@@ -4,7 +4,7 @@
 
 [Играть в браузере](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=ru) · [Скачать для Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Выбрать мир](https://andqaz.github.io/minesweeper-3d-shoal/?lang=ru)
 
-[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.0-native.2/minesweeper-3d-shoal_1.0.0-2_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.1/minesweeper-3d-shoal_1.0.1_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
 > **[Лицензия](LICENSE.md)** — Можно играть для себя и изучать код. Для коммерческого использования, распространения и создания своих версий нужно письменное разрешение.
 
@@ -18,9 +18,19 @@ SHOAL — классический «Сапёр» для одного игрок
 | --- | --- | --- |
 | ![Поле в траве](farm.png) | ![Лёд под снегом](winter.png) | ![Плиты под песком](egypt.png) |
 
+**1.0.1 · Степь · Windows / Linux**
+
+В казахстанской степи под травой и песком скрыты камни с древними наскальными рисунками. У юрт пасутся лошади, а дети качаются на алтыбақане.
+
+![Степь](steppe.png)
+
+| Интерактивное обучение | Алтыбақан |
+| --- | --- |
+| ![Интерактивное обучение](lessons/ru.webp) | ![Алтыбақан](altybakan.png) |
+
 ## Как начать
 
-**В браузере** откройте [игру](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=ru) и выберите один из 21 языка. Понадобится поддержка WebGL 2 и WebAssembly. В разделе «Обучение» можно за десять шагов пройти партию на поле 5 × 5. Учебные результаты не попадают в таблицу рекордов.
+**В браузере** откройте [игру](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=ru) и выберите один из 21 языка. Понадобится поддержка WebGL 2 и WebAssembly. В разделе «Обучение» можно за 14 шагов пройти три поля 5 × 5 с подсказками и самостоятельным заданием. Учебные результаты не попадают в таблицу рекордов.
 
 **Для Windows 10/11 x64** скачайте **SHOAL-Win64.zip** из [последнего релиза](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest). Полностью распакуйте архив в папку, куда можно записывать файлы. Запустите **Shoal.exe**. Оставьте рядом папки `Engine` и `Shoal`. Играть можно без интернета.
 
@@ -45,6 +55,7 @@ SHOAL — классический «Сапёр» для одного игрок
 
 | | Windows / Linux | Браузер |
 | --- | --- | --- |
+| Миры | 5 | 4 |
 | Технологии | Unreal Engine 5.9.0, C++ Shipping | JavaScript, WebAssembly, Three.js r180, WebGL 2 |
 | Поставка | GitHub Releases · ZIP, TAR.GZ, DEB, Snap | Статические файлы на GitHub Pages |
 | Сохранения | Слот Unreal SaveGame `ShoalProfile` | Хранилище сайта `localStorage` |

@@ -228,6 +228,24 @@ li {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 2.4vw, 42px);
 }
+.lessonPreview {
+  display: block;
+  margin-top: 1.4rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px #00101780;
+  cursor: zoom-in;
+}
+.lessonPreview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ffcb7166;
+  border-radius: inherit;
+}
+.lessonPreview:hover img,
+.lessonPreview:focus-visible img {
+  border-color: #ffcb71;
+}
 .guide {
   align-items: center;
 }
@@ -389,6 +407,19 @@ li {
   border: 1px solid #ffce6c92;
   border-radius: 50%;
   padding: 10px;
+}
+.steppe {
+  margin-top: clamp(20px, 2.4vw, 42px);
+}
+@media (min-width: 761px) {
+  .island.steppe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .steppe .photo {
+    aspect-ratio: auto;
+    min-height: 270px;
+  }
 }
 .island:hover,
 .island:focus-visible {

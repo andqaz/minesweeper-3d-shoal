@@ -2,9 +2,9 @@
 
 **English** · [Русский](README.ru.md) · [Қазақша](README.kk.md)
 
-[Play in your browser](https://andqaz.github.io/minesweeper-3d-shoal/play/) · [Download for Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Explore the four worlds](https://andqaz.github.io/minesweeper-3d-shoal/?lang=en)
+[Play in your browser](https://andqaz.github.io/minesweeper-3d-shoal/play/) · [Download for Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Explore the worlds](https://andqaz.github.io/minesweeper-3d-shoal/?lang=en)
 
-[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.0-native.2/minesweeper-3d-shoal_1.0.0-2_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.1/minesweeper-3d-shoal_1.0.1_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
 > **[License](LICENSE.md)** — Personal play and code study only. No commercial use, redistribution or derivative versions without written permission.
 
@@ -18,9 +18,19 @@ The board stays on one plane as you rotate and zoom the camera. On the pier, eve
 | --- | --- | --- |
 | ![Clearing the grass](farm.png) | ![Ice beneath the snow](winter.png) | ![Carved sandstone beneath the dunes](egypt.png) |
 
+**1.0.1 · Steppe · Windows / Linux**
+
+In the Kazakh steppe, clear grass and sand to reveal ancient rock art. Horses graze beside yurts and children ride an altybakan swing.
+
+![Steppe](steppe.png)
+
+| Interactive tutorial | Altybakan |
+| --- | --- |
+| ![Interactive tutorial](lessons/en.webp) | ![Altybakan](altybakan.png) |
+
 ## Getting started
 
-**Browser.** Open [the game](https://andqaz.github.io/minesweeper-3d-shoal/play/) in a browser with WebGL 2 and WebAssembly. Choose one of 21 languages. The ten-step tutorial lets you practice on a 5 × 5 board without affecting your records.
+**Browser.** Open [the game](https://andqaz.github.io/minesweeper-3d-shoal/play/) in a browser with WebGL 2 and WebAssembly. Choose one of 21 languages. The 14-step tutorial uses speech bubbles and three 5 × 5 boards to teach you how to solve clues without affecting your records.
 
 **Windows 10/11 x64.** Download **SHOAL-Win64.zip** from [Releases](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest). Extract the entire archive into a writable folder. Run **Shoal.exe** with the `Engine` and `Shoal` folders beside it. The game runs offline.
 
@@ -44,6 +54,7 @@ Both editions run the same C++ board logic. The Windows build runs it natively i
 
 | | Windows / Linux | Browser |
 | --- | --- | --- |
+| Worlds | 5 | 4 |
 | Runtime | Unreal Engine 5.9.0, C++ Shipping | JavaScript modules, WebAssembly, Three.js r180, WebGL 2 |
 | Distribution | GitHub Releases · ZIP, TAR.GZ, DEB, Snap | Static files on GitHub Pages |
 | Local data | Unreal SaveGame slot `ShoalProfile` | Browser `localStorage` |

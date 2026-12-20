@@ -4,7 +4,7 @@
 
 [Браузерде ойнау](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=kk) · [Windows x64 үшін жүктеп алу](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Ойын әлемін таңдау](https://andqaz.github.io/minesweeper-3d-shoal/?lang=kk)
 
-[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.0-native.2/minesweeper-3d-shoal_1.0.0-2_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.1/minesweeper-3d-shoal_1.0.1_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
 > **[Лицензия](LICENSE.md)** — Жеке ойнауға және кодты зерттеуге болады. Коммерциялық пайдалану, тарату және туынды нұсқа жасау үшін жазбаша рұқсат қажет.
 
@@ -18,9 +18,19 @@ SHOAL — бір адамға арналған классикалық «Сапе
 | --- | --- | --- |
 | ![Шөп басқан алаң](farm.png) | ![Қар астындағы мұз](winter.png) | ![Құм астындағы тас тақталар](egypt.png) |
 
+**1.0.1 · Дала · Windows / Linux**
+
+Қазақ даласында шөп пен құмның астынан көне тас суреттері көрінеді. Киіз үйлердің жанында жылқылар жайылып, балалар алтыбақан тебеді.
+
+![Дала](steppe.png)
+
+| Ойын үйрену | Алтыбақан |
+| --- | --- |
+| ![Ойын үйрену](lessons/kk.webp) | ![Алтыбақан](altybakan.png) |
+
 ## Ойынды бастау
 
-**Браузерде** [ойынды ашып](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=kk), 21 тілдің бірін таңдаңыз. Браузеріңіз WebGL 2 мен WebAssembly технологияларын қолдауы керек. «Үйрену» бөлімінде 5 × 5 алаңында он қадамда ойын ережесін меңгересіз. Жаттығу нәтижелері рекордтар кестесіне кірмейді.
+**Браузерде** [ойынды ашып](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=kk), 21 тілдің бірін таңдаңыз. Браузеріңіз WebGL 2 мен WebAssembly технологияларын қолдауы керек. «Үйрену» бөлімінде үш 5 × 5 алаңда 14 қадамда ойын ережесін меңгересіз. Жаттығу нәтижелері рекордтар кестесіне кірмейді.
 
 **Windows 10/11 x64 үшін** [соңғы шығарылымнан](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest) **SHOAL-Win64.zip** файлын жүктеп алыңыз. Мұрағаттағы барлық файлды жазуға рұқсат берілген қалтаға шығарыңыз. **Shoal.exe** файлын іске қосыңыз. `Engine` және `Shoal` қалталарын сол жерде қалдырыңыз. Интернетсіз де ойнауға болады.
 
@@ -45,6 +55,7 @@ SHOAL — бір адамға арналған классикалық «Сапе
 
 | | Windows / Linux | Браузер |
 | --- | --- | --- |
+| Әлемдер | 5 | 4 |
 | Технологиялар | Unreal Engine 5.9.0, C++ Shipping | JavaScript, WebAssembly, Three.js r180, WebGL 2 |
 | Тарату | GitHub Releases · ZIP, TAR.GZ, DEB, Snap | GitHub Pages сайтындағы статикалық файлдар |
 | Деректерді сақтау | Unreal SaveGame жүйесіндегі `ShoalProfile` | Браузердің `localStorage` қоймасы |

@@ -7,13 +7,15 @@ architectures: [amd64]
 grade: stable
 confinement: strict
 license: Proprietary
-summary: Clear four animated Minesweeper worlds with a safe first move
+summary: Clear five animated Minesweeper worlds with a safe first move
 description: |
-  Open every safe square and flag hidden mines. Start with a ten-step
+  Open every safe square and flag hidden mines. Start with a 14-step
   tutorial, play a classic board or design your own up to 40 by 30.
 
   Watch barrels roll off a pirate pier, clear grass on a farm, uncover
   blue ice under snow or sweep sand from carved stone in Egypt.
+  In the Kazakh steppe, uncover ancient rock art among yurts, grazing
+  horses and children riding an altybakan swing.
   Rotate the camera, zoom in and try to beat your five best times.
 
   Play offline in 21 languages. Scores and settings stay on this device.

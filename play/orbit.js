@@ -3,7 +3,22 @@ import * as T from "./three.module.min.js";
 /** Создаёт контроллер с плавным масштабированием и перетаскиванием вокруг текущего фокуса. */
 export function orbit(camera, canvas) {
   const focus = new T.Vector3();
-  let training = false;
+  let training = false,
+    flight;
+  const destination = new T.Vector3();
+  // Оставляем место для реплики со стороны ближайшего края поля.
+  function guide(clue, wide) {
+    flight = {
+      clue,
+      wide,
+      origin: focus.clone(),
+      start: performance.now(),
+      zoom,
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : 780,
+    };
+  }
   let distance = 1,
     bound = 1,
     yaw = 0,
@@ -31,13 +46,28 @@ export function orbit(camera, canvas) {
     last = ms;
     yaw += (targetYaw - yaw) * weight;
     pitch += (targetPitch - pitch) * weight;
-    zoom += (targetZoom - zoom) * weight;
-    if (training) {
+    let arc = 0;
+    if (training && flight) {
       yaw = 0;
-      zoom = 1;
-    }
+      const { clue, wide, duration } = flight;
+      const t = duration
+        ? T.MathUtils.clamp((ms - flight.start) / duration, 0, 1)
+        : 1;
+      const ease = t * t * t * (10 + t * (6 * t - 15));
+      const index = clue ?? 12;
+      const side = index % 5 > 2 ? 1 : -1;
+      const offset = wide.matches
+        ? side * (clue === undefined ? 1.65 : 1.35)
+        : 0;
+      destination.set((index % 5) - 2 + offset, 2 - Math.floor(index / 5), 0);
+      focus.lerpVectors(flight.origin, destination, ease);
+      arc = Math.sin(Math.PI * t) ** 2;
+      zoom =
+        T.MathUtils.lerp(flight.zoom, clue === undefined ? 1 : 1.48, ease) -
+        0.12 * arc;
+    } else zoom += (targetZoom - zoom) * weight;
     const elevation = training
-      ? 1.4
+      ? 1.4 - 0.17 * arc
       : T.MathUtils.clamp(
           (camera.aspect < 1 ? 1.36 : 1.08) + pitch,
           0.59,
@@ -89,7 +119,9 @@ export function orbit(camera, canvas) {
     move,
     update,
     scale,
+    guide,
     train(value) {
+      if (!value) flight = undefined;
       training = value;
     },
   };
