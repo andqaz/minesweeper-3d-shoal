@@ -4,7 +4,7 @@
 
 [Play in your browser](https://andqaz.github.io/minesweeper-3d-shoal/play/) · [Download for Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Explore the worlds](https://andqaz.github.io/minesweeper-3d-shoal/?lang=en)
 
-[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.1/minesweeper-3d-shoal_1.0.1_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.2/minesweeper-3d-shoal_1.0.2_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
 > **[License](LICENSE.md)** — Personal play and code study only. No commercial use, redistribution or derivative versions without written permission.
 
@@ -18,7 +18,7 @@ The board stays on one plane as you rotate and zoom the camera. On the pier, eve
 | --- | --- | --- |
 | ![Clearing the grass](farm.png) | ![Ice beneath the snow](winter.png) | ![Carved sandstone beneath the dunes](egypt.png) |
 
-**1.0.1 · Steppe · Windows / Linux / Browser**
+**[1.0.2](https://github.com/andqaz/minesweeper-3d-shoal/releases/tag/v1.0.2) · Steppe · Windows / Linux / Browser**
 
 In the Kazakh steppe, clear grass and sand to reveal ancient rock art. Horses graze beside yurts and children ride an altybakan swing.
 
