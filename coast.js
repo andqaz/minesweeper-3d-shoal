@@ -1,6 +1,6 @@
 /* Выбор языка и мира в витрине. Подписи приходят из словаря игры и каталога магазина. */
-import { setupEffects } from "./effects.js?v=4";
-import { heroShow } from "./hero.js?v=1";
+import { setupEffects } from "./effects.js?v=5";
+import { heroShow } from "./hero.js?v=2";
 import { worldCarousel } from "./carousel.js?v=1";
 import { configureDownload } from "./download.js";
 

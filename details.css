@@ -15,70 +15,22 @@ body {
   display: flex;
   flex-direction: column;
   --tone: #62f6ee;
-  --rise: -28vh;
 }
 .hero[data-world="1"] {
   --tone: #d8ff79;
 }
 .hero[data-world="2"] {
   --tone: #f1fcff;
-  --rise: 32vh;
 }
 .hero[data-world="4"] {
   --tone: #ffe194;
-  --rise: -5vh;
 }
 .hero[data-world="3"] {
   --tone: #ffba59;
-  --rise: -6vh;
 }
 .scene:after {
   left: -24%;
   pointer-events: none;
-}
-.dust {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 47%);
-}
-.dust i {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--tone);
-  box-shadow: 0 0 9px 1px var(--tone);
-  opacity: 0;
-  animation: drift linear infinite paused;
-}
-.visible .dust i {
-  animation-play-state: running;
-}
-.dust i:nth-child(3n) {
-  width: 2px;
-  height: 2px;
-}
-[data-world="1"] .dust i {
-  width: 8px;
-  border-radius: 100% 0;
-}
-[data-world="3"] .dust i {
-  width: 24px;
-  height: 1px;
-}
-@keyframes drift {
-  0% {
-    opacity: 0;
-  }
-  30%,
-  70% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translate(13vw, var(--rise)) rotate(140deg);
-    opacity: 0;
-  }
 }
 header {
   position: fixed;
@@ -646,7 +598,7 @@ footer a:first-child {
     transition: none !important;
   }
   .board span:after,
-  .dust {
+  .atmosphere {
     display: none;
   }
 }

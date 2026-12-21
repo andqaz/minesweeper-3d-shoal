@@ -2,6 +2,7 @@
  * Фоновая галерея главного экрана SHOAL. Разделяет движение слоёв и переход
  * между снимками. Выбор мира передаёт в coast.js для обновления ссылок.
  */
+import { atmosphere } from "./atmosphere.js";
 const period = 7000;
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -38,6 +39,7 @@ export function heroShow(choices, initial, onChange) {
   const hero = document.querySelector(".hero");
   const scene = hero.querySelector(".scene");
   const vista = scene.querySelector(".vista");
+  const air = atmosphere(scene.querySelector(".atmosphere"));
   const toggle = hero.querySelector(".heroToggle");
   const controls = hero.querySelectorAll(".gallery,#start");
   let active = initial,
@@ -77,7 +79,12 @@ export function heroShow(choices, initial, onChange) {
       if (token === request) console.warn("Не удалось загрузить фон", error);
       return;
     }
-    if (token !== request || image.src === vista.lastElementChild.src) return;
+    if (token !== request) return;
+    if (image.src === vista.lastElementChild.src) {
+      air.select(index, vista.lastElementChild);
+      return;
+    }
+    air.select(index, image);
     if (motion.matches) {
       vista.replaceChildren(image);
       return;
@@ -144,11 +151,12 @@ export function heroShow(choices, initial, onChange) {
   new window.IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
+      air.setVisible(visible);
       schedule();
     },
     { rootMargin: "-15% 0px 0px" },
   ).observe(scene);
   hero.dataset.world = String(initial);
-  if (initial !== 0) display(initial);
+  display(initial);
   return { choose, translate };
 }

@@ -33,18 +33,9 @@ function trackSystemCard(card) {
   motion.addEventListener("change", reset);
 }
 
-/** Подготавливает частицы и демонстрационное поле. Наблюдатель останавливает эффекты вне экрана. */
+/** Подготавливает карточки и демонстрационное поле. Наблюдатель останавливает эффекты вне экрана. */
 export function setupEffects() {
   document.querySelectorAll(".systems article").forEach(trackSystemCard);
-  const dust = document.querySelector(".dust");
-  for (let i = 0; i < 35; i++) {
-    const mote = document.createElement("i");
-    mote.style.left = ((i * 37) % 100) + "%";
-    mote.style.top = ((i * 43) % 100) + "%";
-    mote.style.animationDelay = -(i % 13) + "s";
-    mote.style.animationDuration = 6 + (i % 7) + "s";
-    dust.append(mote);
-  }
   const board = document.querySelector(".board");
   const mines = [6, 18];
   for (let i = 0; i < 25; i++) {
