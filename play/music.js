@@ -3,6 +3,8 @@
 export const menuGroup = 4;
 const overlap = 3;
 const transition = 1.15;
+const stallTimeout = 15;
+const retryDelay = 2000;
 
 function shuffle(last) {
   const order = [0, 1, 2];
@@ -23,6 +25,7 @@ export function player(ctx, output) {
   }));
   const playing = new Set();
   let active = -1;
+  let retry;
 
   function fade(track, level, seconds) {
     const now = ctx.currentTime;
@@ -32,12 +35,52 @@ export function player(ctx, output) {
     volume.linearRampToValueAtTime(level, now + seconds);
     track.stopAt = level === 0 ? now + seconds : Infinity;
   }
-  function resume(track, seconds) {
+  function current(track) {
+    return active === track.group && lists[active].track === track;
+  }
+  function release(track) {
+    const { audio } = track;
+    playing.delete(track);
+    audio.onended = audio.ontimeupdate = audio.onerror = null;
+    audio.pause();
+    track.input.disconnect();
+    track.gain.disconnect();
+    audio.removeAttribute("src");
+    audio.load();
+  }
+  function failed(track, error) {
+    if (!current(track)) return;
+    console.warn("Не удалось воспроизвести трек", error);
+    lists[active].track = null;
+    release(track);
+    // Ограничиваем попытки при обрыве сети. Смена мира отменяет ожидание.
+    retry = setTimeout(() => next(active), retryDelay);
+  }
+  function advance(track) {
+    if (!current(track)) return;
+    const { audio } = track;
+    if (audio.ended || audio.duration - audio.currentTime <= overlap)
+      next(track.group);
+  }
+  function resume(track, seconds, previous) {
     playing.add(track);
+    track.progressAt = ctx.currentTime;
     fade(track, 1, seconds);
     track.audio.play().catch((error) => {
-      if (error.name !== "AbortError")
-        console.warn("Не удалось начать воспроизведение", error);
+      if (!current(track)) return;
+      // Некоторые браузеры разрешают автозапуск только на элементе,
+      // который пользователь уже запустил нажатием.
+      if (
+        error.name === "NotAllowedError" &&
+        previous &&
+        playing.has(previous)
+      ) {
+        const src = track.audio.src;
+        lists[active].track = previous;
+        release(track);
+        previous.audio.src = src;
+        resume(previous, transition);
+      } else failed(track, error);
     });
   }
   function next(group) {
@@ -51,13 +94,17 @@ export function player(ctx, output) {
     input.connect(gain).connect(output);
     list.last = list.queue.shift();
     audio.src = "M" + group + list.last + ".mp3";
-    const track = { audio, input, gain, group, stopAt: Infinity };
+    const track = { audio, input, gain, group, stopAt: Infinity, position: 0 };
     list.track = track;
+    // События продолжают работать, когда браузер ограничивает частоту таймеров.
+    audio.onended = audio.ontimeupdate = () => advance(track);
+    audio.onerror = () => failed(track, audio.error);
     if (previous) fade(previous, 0, overlap);
-    resume(track, previous ? overlap : transition);
+    resume(track, previous ? overlap : transition, previous);
   }
   function select(group) {
     if (group === active) return;
+    clearTimeout(retry);
     const old = lists[active];
     if (old?.track) fade(old.track, 0, transition);
     if (active === menuGroup) {
@@ -66,28 +113,31 @@ export function player(ctx, output) {
     }
     active = group;
     const track = lists[active].track;
-    if (track && !track.audio.ended) resume(track, transition);
-    else next(active);
+    if (track && !track.audio.ended && !track.audio.error)
+      resume(track, transition);
+    else {
+      if (track) release(track);
+      lists[active].track = null;
+      next(active);
+    }
   }
   function update() {
     for (const track of playing) {
-      const { audio, group } = track;
-      const current = lists[group].track === track;
+      const { audio } = track;
       if (ctx.currentTime >= track.stopAt) {
-        audio.pause();
-        playing.delete(track);
-        if (!current) {
-          track.input.disconnect();
-          track.gain.disconnect();
-          audio.removeAttribute("src");
-          audio.load();
+        if (lists[track.group].track !== track) release(track);
+        else {
+          audio.pause();
+          playing.delete(track);
         }
-      } else if (
-        current &&
-        group === active &&
-        (audio.ended || audio.duration - audio.currentTime <= overlap)
-      ) {
-        next(group);
+      } else if (current(track)) {
+        if (audio.currentTime !== track.position) {
+          track.position = audio.currentTime;
+          track.progressAt = ctx.currentTime;
+        }
+        if (!audio.ended && ctx.currentTime - track.progressAt > stallTimeout)
+          failed(track, "Поток остановился");
+        else advance(track);
       }
     }
   }
