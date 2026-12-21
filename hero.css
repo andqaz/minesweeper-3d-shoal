@@ -1,0 +1,79 @@
+/* Слои фона главного экрана. Запас по краям сохраняет кадр при параллаксе.
+   Переход между снимками и часы переключения контролирует hero.js. */
+.vista {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.vista img {
+  z-index: auto;
+  left: 0;
+}
+@media (prefers-reduced-motion: no-preference) and (any-pointer: fine) {
+  .vista {
+    inset: 0 -3%;
+    transform: translate3d(
+      calc(var(--pan-x, 0) * -2.4%),
+      calc(var(--pan-y, 0) * -3.4%),
+      0
+    );
+    transition: transform 0.68s cubic-bezier(0.17, 0.65, 0.26, 1);
+  }
+  .scene .dust {
+    inset: -7%;
+    transform: translate3d(
+      calc(var(--pan-x, 0) * -5%),
+      calc(var(--pan-y, 0) * -5.5%),
+      0
+    );
+    transition: transform 0.44s cubic-bezier(0.17, 0.65, 0.26, 1);
+  }
+}
+.heroToggle {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(18px, 4vh, 46px);
+  width: 46px;
+  height: 46px;
+  aspect-ratio: 1;
+  background: #04202ace;
+  color: #ffda8b;
+  border: 1px solid #76c5bc88;
+  border-radius: 50%;
+  box-shadow: 0 4px 18px #00151f77;
+  transition:
+    transform 0.28s,
+    border-color 0.28s;
+}
+.heroToggle:hover {
+  border-color: var(--gold);
+}
+.heroToggle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.heroToggle circle {
+  stroke-dasharray: 100;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  stroke: var(--tone);
+}
+.heroToggle path {
+  stroke-width: 2.8;
+}
+.heroToggle[data-paused="true"] path:first-of-type,
+.heroToggle[data-paused="false"] path:last-of-type {
+  display: none;
+}
+.heroToggle[data-paused="true"] circle {
+  opacity: 0.25;
+}
+@media (max-width: 670px) {
+  .heroToggle {
+    top: calc(var(--header-height) + 12px);
+    bottom: auto;
+    width: 42px;
+    height: 42px;
+  }
+}

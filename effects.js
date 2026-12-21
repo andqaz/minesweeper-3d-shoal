@@ -75,26 +75,3 @@ export function setupEffects() {
     .querySelectorAll(".hero,.block,.island")
     .forEach((el) => observer.observe(el));
 }
-
-/** Показывает новую сцену после загрузки кадра, игнорирует устаревшие запросы. */
-export async function switchScene(scene, source, index) {
-  const hero = document.querySelector(".hero");
-  hero.dataset.world = index;
-  if (scene.src === source.src) return;
-  try {
-    await source.decode();
-  } catch (error) {
-    console.warn(error);
-    return;
-  }
-  if (hero.dataset.world !== String(index)) return;
-  scene.src = source.src;
-  if (!motion.matches)
-    scene.animate(
-      [
-        { opacity: 0.2, transform: "scale(1.08)" },
-        { opacity: 1, transform: "scale(1)" },
-      ],
-      { duration: 650, easing: "ease-out" },
-    );
-}

@@ -1,5 +1,6 @@
 /* Выбор языка и мира в витрине. Подписи приходят из словаря игры и каталога магазина. */
-import { setupEffects, switchScene } from "./effects.js?v=3";
+import { setupEffects } from "./effects.js?v=4";
+import { heroShow } from "./hero.js?v=1";
 import { worldCarousel } from "./carousel.js?v=1";
 import { configureDownload } from "./download.js";
 
@@ -21,7 +22,6 @@ new ResizeObserver(measureHeader).observe(header);
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 const choices = [...document.querySelectorAll(".gallery button")];
-const scene = document.querySelector(".scene img");
 const start = document.querySelector("#start");
 const params = new window.URLSearchParams(window.location.search);
 const response = await fetch("catalog.json?v=8");
@@ -74,12 +74,9 @@ function render() {
   );
   document.querySelector(".intro p").textContent = text.short;
   start.querySelector("span").textContent = text.play;
-  start.href = "play/?world=" + world + "&lang=" + lang;
   choices.forEach((button, index) => {
-    button.setAttribute("aria-pressed", String(index === world));
     button.querySelector("span").textContent = text.worlds[index];
   });
-  document.querySelector(".playLink").href = start.href;
   const section = ["ru", "kk"].includes(lang) ? lang : "en";
   document.querySelectorAll('[data-copy="licenseLabel"]').forEach((link) => {
     link.href = "license.html#" + section;
@@ -117,21 +114,32 @@ function render() {
       return item;
     }),
   );
-  switchScene(scene, choices[world].querySelector("img"), world);
+  show.translate(text);
+  syncWorld(world);
+}
+
+function syncWorld(index) {
+  world = index;
+  const lang = select.value;
+  start.href = "play/?world=" + world + "&lang=" + lang;
+  document.querySelector(".playLink").href = start.href;
+  choices.forEach((button, i) =>
+    button.setAttribute("aria-pressed", String(i === world)),
+  );
   window.history.replaceState(
     null,
     "",
     "?lang=" + lang + "&world=" + world + window.location.hash,
   );
 }
-choices.forEach(
-  (button, index) =>
-    (button.onclick = () => {
-      world = index;
-      carousel.show(index);
-      render();
-    }),
-);
+
+const show = heroShow(choices, world, syncWorld);
+choices.forEach((button, index) => {
+  button.onclick = () => {
+    show.choose(index);
+    carousel.show(index);
+  };
+});
 select.onchange = render;
 render();
 measureHeader();

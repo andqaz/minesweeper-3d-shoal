@@ -17,9 +17,10 @@
     />
     <link rel="icon" href="play/shoal.png" />
     <link rel="stylesheet" href="coast.css?v=4" />
-    <script src="coast.js?v=10" type="module"></script>
+    <script src="coast.js?v=11" type="module"></script>
     <link rel="stylesheet" href="details.css?v=10" />
     <link rel="stylesheet" href="carousel.css?v=1" />
+    <link rel="stylesheet" href="hero.css?v=1" />
   </head>
   <body>
     <header>
@@ -45,7 +46,7 @@
     <main>
       <section class="hero" id="top">
         <div class="scene" aria-hidden="true">
-          <img src="bay.png" alt="" fetchpriority="high" />
+          <div class="vista"><img src="bay.png" alt="" fetchpriority="high" /></div>
           <div class="dust"></div>
         </div>
         <div class="stage">
@@ -98,6 +99,13 @@
               <img src="steppe.png" alt="" fetchpriority="low" /><span>Steppe</span>
             </button>
           </div>
+          <button type="button" class="heroToggle" hidden>
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="20" pathLength="100" />
+              <path d="M18 16v12m8-12v12"/>
+              <path d="M18 15l11 7-11 7Z"/>
+            </svg>
+          </button>
           <a class="down" href="#about"
             ><span data-copy="about"></span
             ><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg
