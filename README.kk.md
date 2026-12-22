@@ -6,7 +6,7 @@
 
 [Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.3/minesweeper-3d-shoal_1.0.3_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
-> **[Лицензия](LICENSE.md)** — Жеке ойнауға және кодты зерттеуге болады. Коммерциялық пайдалану, тарату және туынды нұсқа жасау үшін жазбаша рұқсат қажет.
+> **[SHOAL Source Available License 1.1](LICENSE.md)** — Ойнауға, кодты зерттеуге, ойынды жеке пайдалану үшін құрастыруға және SHOAL үшін түзетулер ұсынуға болады. Ойынның коды немесе ресурстары негізінде клон жасауға, жинақтарды таратуға және коммерциялық пайдалануға автордың жазбаша рұқсаты қажет. Бұл тегін клондарға да қатысты.
 
 SHOAL — бір адамға арналған классикалық «Сапер» ойыны. Жеңу үшін мина жоқ ұяшықтардың бәрін ашыңыз. Ашылған ұяшықтағы сан оның айналасында қанша мина бар екенін көрсетеді. Қиғаш орналасқан ұяшықтар да есепке алынады. Мина бар деп ойлаған ұяшыққа жалауша қойыңыз. Мина жасырылған ұяшықты ашсаңыз, ұтыласыз.
 
@@ -75,7 +75,21 @@ SHOAL — бір адамға арналған классикалық «Сапе
 
 ## Репозиторий мазмұны
 
-Мұнда [сайт](index.html) пен [браузерге арналған ойын](play/) орналасқан. Unreal Engine жобасы мен C++ бастапқы коды бөлек сақталады. Сайтты компьютерде тексеру үшін репозиторийдің түбірлік қалтасында `python -m http.server 8000 --bind 127.0.0.1` пәрменін орындап, [localhost:8000](http://127.0.0.1:8000/) бетін ашыңыз. Ойын WebAssembly модулін, шейдерлерді және геометрияны HTTP арқылы жүктейді.
+Мұнда [Unreal Engine 5.9 ойын модулі](Source/Shoal/), [сайт](index.html) және [браузерге арналған ойын](play/) бар. Кодқа 1.0.3 нұсқасынан кейінгі өзгерістер де кіреді. Компьютерде ойнау үшін Releases бөлімінен дайын жинақты жүктеп алыңыз. Unreal жобасының файлы, баптаулары мен Content ресурстары ашық репозиторийге кірмейді.
+
+- [Field.cpp](Source/Shoal/Field.cpp) миналарды орналастырады, ұяшықтарды ашады және тізбекті жарылыстарды есептейді. [FieldCheck.cpp](Tools/FieldCheck.cpp) ережелерді Unreal жүйесінсіз тексереді.
+- [CameraInput.cpp](Source/Shoal/CameraInput.cpp) және [Orbit.h](Source/Shoal/Orbit.h) камераны бұруды, меңзер тұрған жерді үлкейтуді және екі саусақпен басқаруды іске асырады.
+- [Lesson.h](Source/Shoal/Lesson.h) оқу тапсырмаларын қамтиды. [WebField.cpp](Tools/WebField.cpp) ортақ C++ логикасын WebAssembly модулімен байланыстырады.
+- [Әлем генераторлары](Tools/worlds/) мен [материал скрипттері](Tools/shaders.py) орта мен шейдерлердің қалай жасалатынын көрсетеді. Скрипттерді іске қосу үшін толық жобаның қалта құрылымы қажет.
+
+Ережелерді Unreal жүйесінсіз тексеру үшін репозиторийдің түбірлік қалтасында C++17 компиляторымен мына командаларды орындаңыз
+
+```sh
+c++ -std=c++17 -O2 Tools/FieldCheck.cpp Source/Shoal/Field.cpp -o field-check
+./field-check
+```
+
+Сайтты компьютерде тексеру үшін репозиторийдің түбірлік қалтасында `python -m http.server 8000 --bind 127.0.0.1` пәрменін орындап, [localhost:8000](http://127.0.0.1:8000/) бетін ашыңыз. Ойын WebAssembly модулін, шейдерлерді және геометрияны HTTP арқылы жүктейді.
 
 ---
 

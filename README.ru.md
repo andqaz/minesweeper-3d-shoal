@@ -6,7 +6,7 @@
 
 [Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.3/minesweeper-3d-shoal_1.0.3_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
-> **[Лицензия](LICENSE.md)** — Можно играть для себя и изучать код. Для коммерческого использования, распространения и создания своих версий нужно письменное разрешение.
+> **[SHOAL Source Available License 1.1](LICENSE.md)** — Можно играть, изучать код, собирать игру для себя и предлагать исправления для SHOAL. Клоны на основе кода или ресурсов игры, распространение сборок и коммерческое использование требуют письменного разрешения автора. Это касается и бесплатных клонов.
 
 SHOAL — классический «Сапёр» для одного игрока. Чтобы победить, откройте все клетки без мин. Цифра показывает, сколько мин спрятано по соседству, включая клетки по диагонали. Отмечайте подозрительные места флажками. Если откроете мину, партия закончится.
 
@@ -75,7 +75,21 @@ SHOAL — классический «Сапёр» для одного игрок
 
 ## Содержимое репозитория
 
-Здесь размещены [сайт](index.html) и [браузерная сборка](play/). Проект Unreal Engine и исходный код C++ хранятся отдельно. Для локального просмотра запустите в корне репозитория `python -m http.server 8000 --bind 127.0.0.1` и откройте [localhost:8000](http://127.0.0.1:8000/). Игре нужен HTTP для загрузки модуля WebAssembly, шейдеров и геометрии.
+Здесь доступны [игровой модуль для Unreal Engine 5.9](Source/Shoal/), [сайт](index.html) и [браузерная сборка](play/). Код включает изменения после выпуска 1.0.3. Для запуска нативной игры скачайте готовую сборку из Releases. Файл проекта Unreal, конфигурация и ресурсы Content в публичную версию не входят.
+
+- [Field.cpp](Source/Shoal/Field.cpp) отвечает за расстановку мин, открытие клеток и цепные взрывы. [FieldCheck.cpp](Tools/FieldCheck.cpp) проверяет правила без Unreal.
+- [CameraInput.cpp](Source/Shoal/CameraInput.cpp) и [Orbit.h](Source/Shoal/Orbit.h) управляют вращением, приближением к курсору и жестами двумя пальцами.
+- [Lesson.h](Source/Shoal/Lesson.h) содержит учебные задания. [WebField.cpp](Tools/WebField.cpp) связывает общую логику C++ с WebAssembly.
+- [Генераторы миров](Tools/worlds/) и [скрипты материалов](Tools/shaders.py) показывают, как создаются окружение и шейдеры. Для запуска скриптов нужна структура каталогов полного проекта.
+
+Чтобы проверить правила игры без Unreal, выполните в корне репозитория команды для компилятора C++17
+
+```sh
+c++ -std=c++17 -O2 Tools/FieldCheck.cpp Source/Shoal/Field.cpp -o field-check
+./field-check
+```
+
+Для локального просмотра запустите в корне репозитория `python -m http.server 8000 --bind 127.0.0.1` и откройте [localhost:8000](http://127.0.0.1:8000/). Игре нужен HTTP для загрузки модуля WebAssembly, шейдеров и геометрии.
 
 ---
 

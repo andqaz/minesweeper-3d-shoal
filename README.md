@@ -6,7 +6,7 @@
 
 [Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.3/minesweeper-3d-shoal_1.0.3_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
-> **[License](LICENSE.md)** — Personal play and code study only. No commercial use, redistribution or derivative versions without written permission.
+> **[SHOAL Source Available License 1.1](LICENSE.md)** — You may play, study the code, build for personal use and contribute fixes to SHOAL. Clones based on its code or assets, distribution of builds and commercial use require written permission from the author. This includes free clones.
 
 SHOAL is a single-player take on classic Minesweeper. Open every safe square to win. A number tells you how many mines touch that square, including diagonally. Use flags to mark suspected mines. If you open a mine, the round ends.
 
@@ -74,7 +74,21 @@ The five fastest wins are saved for each combination of width, height and mine c
 
 ## Repository contents
 
-This repository hosts the [website](index.html) and [playable web build](play/). The Unreal project and original C++ sources are private. To preview the published files locally, run `python -m http.server 8000 --bind 127.0.0.1` in the repository root and open [localhost:8000](http://127.0.0.1:8000/). HTTP is needed because the game fetches its WASM module, shaders and scene data at runtime.
+Explore the [game module for Unreal Engine 5.9](Source/Shoal/), the [website](index.html) and the [playable web build](play/). The source snapshot includes changes made after release 1.0.3. Download the packaged game from Releases to play the native version. The public tree omits the Unreal project file, configuration and Content assets.
+
+- [Field.cpp](Source/Shoal/Field.cpp) handles mine placement, revealing cells and chain reactions. [FieldCheck.cpp](Tools/FieldCheck.cpp) tests the rules without Unreal.
+- [CameraInput.cpp](Source/Shoal/CameraInput.cpp) and [Orbit.h](Source/Shoal/Orbit.h) handle rotation, zoom at the pointer and two-finger gestures.
+- [Lesson.h](Source/Shoal/Lesson.h) defines the tutorial exercises. [WebField.cpp](Tools/WebField.cpp) exposes the shared C++ rules to WebAssembly.
+- [World generators](Tools/worlds/) and [material scripts](Tools/shaders.py) show how the scenery and shaders are built. The scripts use private project paths and require the corresponding project layout.
+
+To run the rules test with a C++17 compiler from the repository root, use
+
+```sh
+c++ -std=c++17 -O2 Tools/FieldCheck.cpp Source/Shoal/Field.cpp -o field-check
+./field-check
+```
+
+To preview the published files locally, run `python -m http.server 8000 --bind 127.0.0.1` in the repository root and open [localhost:8000](http://127.0.0.1:8000/). HTTP is needed because the game fetches its WASM module, shaders and scene data at runtime.
 
 ---
 
