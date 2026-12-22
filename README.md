@@ -4,7 +4,7 @@
 
 [Play in your browser](https://andqaz.github.io/minesweeper-3d-shoal/play/) · [Download for Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Explore the worlds](https://andqaz.github.io/minesweeper-3d-shoal/?lang=en)
 
-[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.3/minesweeper-3d-shoal_1.0.3_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.4/minesweeper-3d-shoal_1.0.4_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
 > **[SHOAL Source Available License 1.1](LICENSE.md)** — You may play, study the code, build for personal use and contribute fixes to SHOAL. Clones based on its code or assets, distribution of builds and commercial use require written permission from the author. This includes free clones.
 
@@ -18,7 +18,7 @@ The board stays on one plane as you rotate and zoom the camera. On the pier, eve
 | --- | --- | --- |
 | ![Clearing the grass](farm.png) | ![Ice beneath the snow](winter.png) | ![Carved sandstone beneath the dunes](egypt.png) |
 
-**[1.0.3](https://github.com/andqaz/minesweeper-3d-shoal/releases/tag/v1.0.3) · Steppe · Windows / Linux / Browser**
+**[1.0.4](https://github.com/andqaz/minesweeper-3d-shoal/releases/tag/v1.0.4) · Steppe · Windows / Linux / Browser**
 
 In the Kazakh steppe, clear grass and sand to reveal ancient rock art. Horses graze beside yurts and children ride an altybakan swing.
 
@@ -45,7 +45,9 @@ Choose **9 × 9** with 10 mines, **16 × 16** with 40 or **30 × 16** with 99. C
 | Open a square | Left-click or tap |
 | Place or remove a flag | Right-click, hold for 450 ms or use flag mode |
 | Open the neighbors of a number | Click the number when the adjacent flag count matches it. A misplaced flag can still cost you the game. |
-| Orbit / zoom / pan | Drag / scroll or pinch / drag with the middle mouse button |
+| Rotate | Drag with the left mouse button or one finger |
+| Zoom | Scroll over a square or pinch around it with two fingers |
+| Pan | Drag with the middle mouse button or slide two fingers together |
 | Reset camera / restart / pause | **F** or **Home** / **R** / **Esc** |
 
 ## How the game works
@@ -74,7 +76,7 @@ The five fastest wins are saved for each combination of width, height and mine c
 
 ## Repository contents
 
-Explore the [game module for Unreal Engine 5.9](Source/Shoal/), the [website](index.html) and the [playable web build](play/). The source snapshot includes changes made after release 1.0.3. Download the packaged game from Releases to play the native version. The public tree omits the Unreal project file, configuration and Content assets.
+Explore the [game module for Unreal Engine 5.9](Source/Shoal/), the [website](index.html) and the [playable web build](play/). Download the packaged game from Releases to play the native version. The public tree omits the Unreal project file, configuration and Content assets.
 
 - [Field.cpp](Source/Shoal/Field.cpp) handles mine placement, revealing cells and chain reactions. [FieldCheck.cpp](Tools/FieldCheck.cpp) tests the rules without Unreal.
 - [CameraInput.cpp](Source/Shoal/CameraInput.cpp) and [Orbit.h](Source/Shoal/Orbit.h) handle rotation, zoom at the pointer and two-finger gestures.

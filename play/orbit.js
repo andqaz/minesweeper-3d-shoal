@@ -3,6 +3,8 @@ import * as T from "./three.module.min.js";
 /** Создаёт контроллер с плавным масштабированием и перетаскиванием вокруг текущего фокуса. */
 export function orbit(camera, canvas) {
   const focus = new T.Vector3();
+  const anchor = new T.Vector3();
+  const previousCenter = new T.Vector3();
   let training = false,
     flight;
   const destination = new T.Vector3();
@@ -30,6 +32,7 @@ export function orbit(camera, canvas) {
     last = 0;
   camera.up.set(0, 0, 1);
   function reset() {
+    anchor.set(0, 0, 0);
     targetZoom = 1;
     targetPitch = 0;
     targetYaw = yaw - Math.atan2(Math.sin(yaw), Math.cos(yaw));
@@ -65,7 +68,16 @@ export function orbit(camera, canvas) {
       zoom =
         T.MathUtils.lerp(flight.zoom, clue === undefined ? 1 : 1.48, ease) -
         0.12 * arc;
-    } else zoom += (targetZoom - zoom) * weight;
+    } else if (zoom !== targetZoom) {
+      const previous = zoom;
+      zoom =
+        Math.abs(targetZoom - zoom) < 1e-7
+          ? targetZoom
+          : zoom + (targetZoom - zoom) * weight;
+      focus
+        .addScaledVector(anchor, 1 / previous - 1 / zoom)
+        .clampLength(0, bound);
+    }
     const elevation = training
       ? 1.4 - 0.17 * arc
       : T.MathUtils.clamp(
@@ -101,15 +113,62 @@ export function orbit(camera, canvas) {
       );
     }
   }
-  function scale(factor) {
+  // Смещение на игровой плоскости при зуме 1. Наклон меняет глубину
+  // вдоль экрана, поэтому простое смещение по пикселям даёт дрейф.
+  function offset(out, box, x, y) {
+    const angle = T.MathUtils.clamp(
+      (camera.aspect < 1 ? 1.36 : 1.08) + pitch,
+      0.59,
+      1.53,
+    );
+    const slope =
+      (2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2))) / camera.zoom;
+    const u = ((x - box.left) / box.width - 0.5) * camera.aspect * slope;
+    const v = (0.5 - (y - box.top) / box.height) * slope;
+    const depth = distance / Math.max(0.15, 1 - v / Math.tan(angle));
+    return out
+      .set(u, v / Math.sin(angle), 0)
+      .applyAxisAngle(camera.up, yaw)
+      .multiplyScalar(depth);
+  }
+  /** Привязывает поле к движущейся середине двух касаний в координатах окна. */
+  function pinch(previous, current, other) {
     if (training) return;
-    targetZoom = T.MathUtils.clamp(targetZoom * factor, 0.63, 3.7);
+    const before = Math.hypot(previous.x - other.x, previous.y - other.y);
+    const after = Math.hypot(current.x - other.x, current.y - other.y);
+    if (Math.min(before, after) < 8) return;
+    targetPitch = pitch;
+    targetYaw = yaw;
+    const box = canvas.getBoundingClientRect();
+    offset(
+      previousCenter,
+      box,
+      (previous.x + other.x) / 2,
+      (previous.y + other.y) / 2,
+    );
+    offset(anchor, box, (current.x + other.x) / 2, (current.y + other.y) / 2);
+    targetZoom = T.MathUtils.clamp((zoom * after) / before, 0.63, 3.7);
+    focus
+      .addScaledVector(previousCenter, 1 / zoom)
+      .addScaledVector(anchor, -1 / targetZoom)
+      .clampLength(0, bound);
+    zoom = targetZoom;
   }
   canvas.addEventListener(
     "wheel",
     (event) => {
       event.preventDefault();
-      scale(Math.exp(-event.deltaY * (event.deltaMode === 0 ? 0.0016 : 0.047)));
+      if (training || !event.deltaY) return;
+      offset(
+        anchor,
+        canvas.getBoundingClientRect(),
+        event.clientX,
+        event.clientY,
+      );
+      const factor = Math.exp(
+        -event.deltaY * (event.deltaMode === 0 ? 0.0016 : 0.047),
+      );
+      targetZoom = T.MathUtils.clamp(targetZoom * factor, 0.63, 3.7);
     },
     { passive: false },
   );
@@ -118,7 +177,7 @@ export function orbit(camera, canvas) {
     resize,
     move,
     update,
-    scale,
+    pinch,
     guide,
     train(value) {
       if (!value) flight = undefined;

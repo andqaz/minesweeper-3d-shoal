@@ -272,8 +272,9 @@ canvas.onpointermove = (event) => {
     view.pick(event);
     return;
   }
-  touches.set(event.pointerId, { x, y });
-  if (lesson.active) {
+  const current = { x, y };
+  touches.set(event.pointerId, current);
+  if (lesson.active || touches.size > 2) {
     if (touches.size > 1 || Math.hypot(x - press.x, y - press.y) > 10)
       press.drag = true;
     return;
@@ -282,10 +283,7 @@ canvas.onpointermove = (event) => {
     const other = [...touches.entries()].find(
       ([id]) => id !== event.pointerId,
     )[1];
-    view.controls.scale(
-      Math.hypot(x - other.x, y - other.y) /
-        Math.max(1, Math.hypot(previous.x - other.x, previous.y - other.y)),
-    );
+    view.controls.pinch(previous, current, other);
     return;
   }
   if (Math.hypot(x - press.x, y - press.y) > 5) press.drag = true;
@@ -296,7 +294,12 @@ canvas.onpointercancel = (e) => {
   press = null;
 };
 canvas.onpointerup = (event) => {
+  const multi = touches.size > 1;
   touches.delete(event.pointerId);
+  if (multi) {
+    press = null;
+    return;
+  }
   if (!press || event.pointerId !== press.id) return;
   const index = view.pick(event);
   const mark =

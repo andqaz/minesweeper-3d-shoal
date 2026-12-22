@@ -1,7 +1,7 @@
 {
   "name": "minesweeper-3d-shoal",
   "productName": "SHOAL",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Minesweeper 3D with five animated worlds and a 14-step tutorial",
   "author": "Andrey Komarov",
   "license": "SEE LICENSE IN LICENSE.md",

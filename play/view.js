@@ -204,9 +204,10 @@ export function createView(canvas, board) {
     tracking = true;
     return locate();
   }
+  const hitPoint = new T.Vector3();
   function locate() {
     ray.setFromCamera(cursor, camera);
-    const point = ray.ray.intersectPlane(plane, new T.Vector3());
+    const point = ray.ray.intersectPlane(plane, hitPoint);
     if (!point) return (hover = -1);
     if (grass === 0) {
       const { x, y, z } = ray.ray.direction;
@@ -261,7 +262,12 @@ export function createView(canvas, board) {
       camera.updateProjectionMatrix();
     }
     // После зума камера продолжает двигаться даже при неподвижном курсоре.
-    if (tracking && grass === 0) locate();
+    if (tracking) locate();
+    const labelAngle = Math.atan2(
+      camera.matrixWorld.elements[1],
+      camera.matrixWorld.elements[0],
+    );
+    const result = board.result();
     tiles.forEach((tile, i) => {
       const delay = tile.userData.open;
       const due = tile.userData.due;
@@ -276,20 +282,15 @@ export function createView(canvas, board) {
         }
         delete tile.userData.due;
       }
-      const hot = hover === i && !board.result() && code < 0;
+      const hot = hover === i && !result && code < 0;
       const u = delay
         ? Math.min(1, Math.max(0, (t - delay) / (grass >= 3 ? 0.84 : 0.44)))
         : 0;
       tile.userData.numbered = code > 0;
       tile.userData.progress = u * u * (3 - 2 * u);
-      tile.rotation.z =
-        hot || code === -1
-          ? 0
-          : Math.atan2(
-              camera.matrixWorld.elements[1],
-              camera.matrixWorld.elements[0],
-            );
-      if (code === -2 && board.result()) {
+      const angle = hot || code === -1 ? 0 : labelAngle;
+      if (tile.rotation.z !== angle) tile.rotation.z = angle;
+      if (code === -2 && result) {
         tile.visible = true;
         tile.material = material(tile.userData.found ? -4 : -5, false);
         tile.position.z = 0.13;

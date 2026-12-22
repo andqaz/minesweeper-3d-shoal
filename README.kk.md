@@ -4,7 +4,7 @@
 
 [Браузерде ойнау](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=kk) · [Windows x64 үшін жүктеп алу](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Ойын әлемін таңдау](https://andqaz.github.io/minesweeper-3d-shoal/?lang=kk)
 
-[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.3/minesweeper-3d-shoal_1.0.3_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.4/minesweeper-3d-shoal_1.0.4_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
 > **[SHOAL Source Available License 1.1](LICENSE.md)** — Ойнауға, кодты зерттеуге, ойынды жеке пайдалану үшін құрастыруға және SHOAL үшін түзетулер ұсынуға болады. Ойынның коды немесе ресурстары негізінде клон жасауға, жинақтарды таратуға және коммерциялық пайдалануға автордың жазбаша рұқсаты қажет. Бұл тегін клондарға да қатысты.
 
@@ -18,7 +18,7 @@ SHOAL — бір адамға арналған классикалық «Сапе
 | --- | --- | --- |
 | ![Шөп басқан алаң](farm.png) | ![Қар астындағы мұз](winter.png) | ![Құм астындағы тас тақталар](egypt.png) |
 
-**[1.0.3](https://github.com/andqaz/minesweeper-3d-shoal/releases/tag/v1.0.3) · Дала · Windows / Linux / Браузер**
+**[1.0.4](https://github.com/andqaz/minesweeper-3d-shoal/releases/tag/v1.0.4) · Дала · Windows / Linux / Браузер**
 
 Қазақ даласында шөп пен құмның астынан көне тас суреттері көрінеді. Киіз үйлердің жанында жылқылар жайылып, балалар алтыбақан тебеді.
 
@@ -46,7 +46,8 @@ SHOAL — бір адамға арналған классикалық «Сапе
 | Жалауша қою немесе алу | Оң жақ түймені басыңыз, ұяшықты 450 мс басып тұрыңыз немесе жалауша режимін қосыңыз |
 | Көрші ұяшықтарды ашу | Айналадағы жалаушалар саны ұяшықтағы санға тең болғанда сол санды басыңыз. Қате қойылған жалауша жеңіліске әкелуі мүмкін. |
 | Камераны бұру | Алаңды саусағыңызбен немесе тінтуірдің сол жақ түймесін басып тұрып сүйреңіз |
-| Масштабты өзгерту / камераны жылжыту | Дөңгелекті айналдырыңыз немесе екі саусақты пайдаланыңыз / ортаңғы түймені басып тұрып сүйреңіз |
+| Масштабты өзгерту | Меңзерді ұяшыққа апарып, тінтуір дөңгелегін айналдырыңыз. Сенсорлық экранда екі саусағыңызды алшақтатыңыз немесе жақындатыңыз |
+| Камераны жылжыту | Алаңды тінтуірдің ортаңғы түймесімен немесе екі саусақпен сүйреңіз |
 | Бастапқы көрініс / қайта бастау / үзіліс | **F** немесе **Home** / **R** / **Esc** |
 
 ## Техникалық мәліметтер
@@ -75,7 +76,7 @@ SHOAL — бір адамға арналған классикалық «Сапе
 
 ## Репозиторий мазмұны
 
-Мұнда [Unreal Engine 5.9 ойын модулі](Source/Shoal/), [сайт](index.html) және [браузерге арналған ойын](play/) бар. Кодқа 1.0.3 нұсқасынан кейінгі өзгерістер де кіреді. Компьютерде ойнау үшін Releases бөлімінен дайын жинақты жүктеп алыңыз. Unreal жобасының файлы, баптаулары мен Content ресурстары ашық репозиторийге кірмейді.
+Мұнда [Unreal Engine 5.9 ойын модулі](Source/Shoal/), [сайт](index.html) және [браузерге арналған ойын](play/) бар. Компьютерде ойнау үшін Releases бөлімінен дайын жинақты жүктеп алыңыз. Unreal жобасының файлы, баптаулары мен Content ресурстары ашық репозиторийге кірмейді.
 
 - [Field.cpp](Source/Shoal/Field.cpp) миналарды орналастырады, ұяшықтарды ашады және тізбекті жарылыстарды есептейді. [FieldCheck.cpp](Tools/FieldCheck.cpp) ережелерді Unreal жүйесінсіз тексереді.
 - [CameraInput.cpp](Source/Shoal/CameraInput.cpp) және [Orbit.h](Source/Shoal/Orbit.h) камераны бұруды, меңзер тұрған жерді үлкейтуді және екі саусақпен басқаруды іске асырады.
