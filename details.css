@@ -482,6 +482,24 @@ i {
 .systems a:hover {
   color: var(--gold);
 }
+.systems .storeLink {
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.storeLink::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(#f25022 0 0) top left,
+    linear-gradient(#7fba00 0 0) top right,
+    linear-gradient(#00a4ef 0 0) bottom left,
+    linear-gradient(#ffb900 0 0) bottom right;
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+}
 .downloadLink {
   direction: ltr;
   overflow-wrap: anywhere;

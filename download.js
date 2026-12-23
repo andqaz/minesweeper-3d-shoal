@@ -11,7 +11,9 @@ export async function detectBuild(browser) {
     return null;
   const os = hints?.platform || browser.platform || ua;
   const windows = /^(Win32|Win64|Windows)|Windows NT/i.test(os);
-  if (!windows && !/Linux/i.test(os)) return null;
+  // Store сам выбирает подходящий пакет x64 или ARM64 даже без Client Hints.
+  if (windows) return "winStore";
+  if (!/Linux/i.test(os)) return null;
 
   let arch, bits;
   try {
@@ -26,13 +28,9 @@ export async function detectBuild(browser) {
   }
   const legacy = ua + " " + (browser.platform || "");
   if (bits === "32") return null;
-  if (arch === "arm" || arch === "arm64") {
-    return windows && (bits === "64" || arch === "arm64") ? "winArm" : null;
-  }
   if (arch && !["x86", "x86_64", "x64"].includes(arch)) return null;
-  if (!arch && /aarch64|arm64/i.test(legacy)) return windows ? "winArm" : null;
+  if (!arch && /aarch64|arm64/i.test(legacy)) return null;
   if (!bits && !/x86_64|amd64|x64|Win64|WOW64/i.test(legacy)) return null;
-  if (windows) return "winX64";
   return /Ubuntu|Debian|Linux Mint/i.test(ua) ? "deb" : "linux";
 }
 
