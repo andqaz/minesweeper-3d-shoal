@@ -53,6 +53,13 @@ public:
     bool Sync = false;
     UPROPERTY()
     bool Shake = true;
+    /// Старые сохранения остаются в ручном режиме до явного выбора автонастройки.
+    UPROPERTY()
+    bool AutoGraphics = false;
+    UPROPERTY()
+    FString GraphicsDevice;
+    /// Измеряет CPU и GPU на настольных платформах. При сбое оставляет прежнее качество.
+    bool DetectGraphics();
     /// Читает профиль платформы или создаёт новый для первого запуска.
     static UShoalVoyage *Open(UObject *owner);
     /// Сохраняет профиль и возвращает результат операции платформы.

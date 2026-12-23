@@ -4,7 +4,7 @@
 
 [Играть в браузере](https://andqaz.github.io/minesweeper-3d-shoal/play/?lang=ru) · [Скачать для Windows x64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Win64.zip) · [Выбрать мир](https://andqaz.github.io/minesweeper-3d-shoal/?lang=ru)
 
-[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.4/minesweeper-3d-shoal_1.0.4_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
+[Windows ARM64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-WinARM64.zip) · [Ubuntu DEB](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Ubuntu-amd64.deb) · [Linux x86_64](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHOAL-Linux-x86_64.tar.gz) · [Ubuntu App Center](https://snapcraft.io/minesweeper-3d-shoal) · [Snap](https://github.com/andqaz/minesweeper-3d-shoal/releases/download/v1.0.5/minesweeper-3d-shoal_1.0.5_amd64.snap) · [SHA-256](https://github.com/andqaz/minesweeper-3d-shoal/releases/latest/download/SHA256SUMS.txt)
 
 > **[SHOAL Source Available License 1.1](LICENSE.md)** — Можно играть, изучать код, собирать игру для себя и предлагать исправления для SHOAL. Клоны на основе кода или ресурсов игры, распространение сборок и коммерческое использование требуют письменного разрешения автора. Это касается и бесплатных клонов.
 
@@ -18,7 +18,7 @@ SHOAL — классический «Сапёр» для одного игрок
 | --- | --- | --- |
 | ![Поле в траве](farm.png) | ![Лёд под снегом](winter.png) | ![Плиты под песком](egypt.png) |
 
-**[1.0.4](https://github.com/andqaz/minesweeper-3d-shoal/releases/tag/v1.0.4) · Степь · Windows / Linux / Браузер**
+**[1.0.5](https://github.com/andqaz/minesweeper-3d-shoal/releases/tag/v1.0.5) · Степь · Windows / Linux / Браузер**
 
 В казахстанской степи под травой и песком скрыты камни с древними наскальными рисунками. У юрт пасутся лошади, а дети качаются на алтыбақане.
 

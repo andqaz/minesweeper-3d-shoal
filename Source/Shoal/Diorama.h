@@ -18,6 +18,7 @@ public:
     void AppendShards(Shoal::Mesh &fx, const Shoal::Scene &scene) const;
 
 private:
+    FIntPoint LastFieldSize = FIntPoint::ZeroValue;
     TArray<int32> ShardFaces[8];
     struct Placement
     {

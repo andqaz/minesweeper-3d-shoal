@@ -164,8 +164,12 @@ void UShoalDiorama::Load(AActor *owner, Shoal::Biome biome)
 
 void UShoalDiorama::Update(AActor *owner, const Shoal::Scene &scene)
 {
-    if (!Theme.IsSet() || Theme.GetValue() != scene.biome)
+    const bool reload = !Theme.IsSet() || Theme.GetValue() != scene.biome;
+    if (reload)
         Load(owner, scene.biome);
+    const FIntPoint size(scene.field.width, scene.field.height);
+    const bool layoutChanged = reload || size != LastFieldSize;
+    LastFieldSize = size;
     UpdateMines(owner, scene);
     if (scene.biome == Shoal::Biome::Sea)
         UpdateCargo(owner, scene);
@@ -179,13 +183,18 @@ void UShoalDiorama::Update(AActor *owner, const Shoal::Scene &scene)
     for (int i = 0; i < Lanterns.Num(); i++)
     {
         auto *light = Lanterns[i].Get();
-        light->SetWorldLocation({anchor(i % 2 ? 3.1 : -2.55, h), anchor(i < 2 ? -5.95 : 5.95, w), unit * .94});
-        light->SetAttenuationRadius(2.2 * unit);
+        if (layoutChanged)
+        {
+            light->SetWorldLocation({anchor(i % 2 ? 3.1 : -2.55, h), anchor(i < 2 ? -5.95 : 5.95, w), unit * .94});
+            light->SetAttenuationRadius(2.2 * unit);
+        }
         light->SetIntensity(unit * unit * (3.5 + .2 * sin(3 * t + i)));
     }
     for (int i = 0; i < Objects.Num(); i++)
     {
         auto &p = Poses[i];
+        if (!layoutChanged && p.motion == Still)
+            continue;
         auto *obj = Objects[i].Get();
         double phase = t + i * 2.188;
         FVector location(anchor(p.location.X, h), anchor(p.location.Y, w), unit * (p.location.Z - .29));

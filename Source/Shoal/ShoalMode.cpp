@@ -82,6 +82,8 @@ void AShoalHUD::BeginPlay()
     post.bOverride_ScreenSpaceReflectionMaxRoughness = true;
     post.ScreenSpaceReflectionMaxRoughness = .36f;
     Profile = UShoalVoyage::Open(this);
+    if (Profile->AutoGraphics && Profile->DetectGraphics())
+        Saved = Profile->Store();
     if (!FParse::Param(FCommandLine::Get(), TEXT("ShoalSmoke")) &&
         !FParse::Param(FCommandLine::Get(), TEXT("ShoalTour")) &&
         !FParse::Param(FCommandLine::Get(), TEXT("ShoalMines")) &&

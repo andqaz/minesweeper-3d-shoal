@@ -1,5 +1,6 @@
 // Отображение настроек графики и раздельных таблиц результатов по конфигурациям поля.
 #include "ShoalMode.h"
+#include "TimerManager.h"
 
 void AShoalHUD::SavePreferences()
 {
@@ -37,11 +38,36 @@ void AShoalHUD::Graphics(bool click)
     };
     const TCHAR *levels[] = {TEXT("Низкое"), TEXT("Среднее"), TEXT("Высокое"), TEXT("Ультра")};
     auto &p = *Profile;
-    int delta = choice(0, TEXT("Качество"), levels[p.Detail]);
-    p.Detail = FMath::Clamp(p.Detail + delta, 0, 3);
+    const FString quality =
+        p.AutoGraphics ? Languages.Translate(TEXT("Авто")) + TEXT(" · ") + Languages.Translate(levels[p.Detail])
+                       : FString(levels[p.Detail]);
+    int delta = choice(0, TEXT("Качество"), quality);
+    if (delta)
+    {
+        const int next = p.AutoGraphics ? (delta > 0 ? 0 : 3) : p.Detail + delta;
+        if (PLATFORM_DESKTOP && (next < 0 || next > 3))
+        {
+            // Тест GPU запускается до следующего кадра, вне отрисовки Canvas.
+            GetWorld()->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this, [this]() {
+                if (Profile->DetectGraphics())
+                {
+                    Profile->Apply();
+                    Scene.lightweight = Profile->Detail < 2;
+                    Saved = Profile->Store();
+                }
+            }));
+            return;
+        }
+        p.AutoGraphics = false;
+        p.Detail = FMath::Clamp(next, 0, 3);
+    }
     delta = choice(1, TEXT("Тени"), p.Shadows ? levels[p.Shadows] : TEXT("Выкл."));
+    if (delta)
+        p.AutoGraphics = false;
     p.Shadows = FMath::Clamp(p.Shadows + delta, 0, 3);
     delta = choice(2, TEXT("Масштаб рендера"), FString::Printf(TEXT("%d %%"), p.Resolution));
+    if (delta)
+        p.AutoGraphics = false;
     p.Resolution = FMath::Clamp(p.Resolution + delta * 10, 60, 100);
     delta = choice(3, TEXT("Кадров в секунду"), p.Limit ? FString::FromInt(p.Limit) : TEXT("Без лимита"));
     if (delta)

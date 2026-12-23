@@ -12,7 +12,10 @@ UShoalVoyage *UShoalVoyage::Open(UObject *owner)
 {
     auto *profile = Cast<UShoalVoyage>(UGameplayStatics::LoadGameFromSlot(ShoalProfileSlot, 0));
     if (!profile)
-        return NewObject<UShoalVoyage>(owner);
+    {
+        profile = NewObject<UShoalVoyage>(owner);
+        profile->AutoGraphics = PLATFORM_DESKTOP != 0;
+    }
     profile->Columns = FMath::Clamp(profile->Columns, 5, 40);
     profile->Rows = FMath::Clamp(profile->Rows, 5, 30);
     profile->Bombs = FMath::Clamp(profile->Bombs, 1, profile->Rows * profile->Columns - 9);
