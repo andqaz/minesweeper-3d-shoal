@@ -2,7 +2,7 @@
 import { setupEffects } from "./effects.js?v=5";
 import { heroShow } from "./hero.js?v=2";
 import { worldCarousel } from "./carousel.js?v=1";
-import { configureDownload } from "./download.js";
+import { configureDownload } from "./download.js?v=store1";
 
 configureDownload();
 const select = document.querySelector("select");
