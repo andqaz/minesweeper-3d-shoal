@@ -29,27 +29,37 @@ void Scene::landscape(Mesh &mesh, double, double)
         return;
     }
     int n = lightweight ? 72 : 156;
-    mesh.points.Reserve((n + 1) * (n + 1));
-    for (int x = 0; x <= n; x++)
+    // При неизменном размере обновляются только высота, нормаль и свечение.
+    if (mesh.points.IsEmpty())
     {
-
-        for (int y = 0; y <= n; y++)
-        {
-            FVector p(h * (2. * x / n - 1), w * (2. * y / n - 1), -24);
-            double a = p.X * .029 + p.Y * .017 - time * 2, b = p.X * .012 - p.Y * .041 + time * 1.6;
-            double swell = wave(p);
-            p.Z += 4 * sin(a) + 2.7 * sin(b) + 1.8 * sin(1.8 * a - b) + swell;
-            // Не допускаем прохода деформированной сетки через отмель, рамку и флажки.
-            p.Z = FMath::Clamp(p.Z, -35., -9.);
-            int index = mesh.points.Add(p);
-            mesh.uv.Add(FVector2D(p.Y, p.X) / 100.);
-            mesh.colors.Add(ink(0xffffff, uint8(FMath::Clamp(abs(swell) * 9., 0., 255.))));
-            double dx = .116 * cos(a) + .032 * cos(b) + .084 * cos(1.8 * a - b);
-            double dy = .068 * cos(a) - .111 * cos(b) + .129 * cos(1.8 * a - b);
-            mesh.normals.Add(FVector(-dx, -dy, 1).GetSafeNormal());
-            if (x && y)
-                mesh.indices.Append({index - n - 2, index - n - 1, index, index - n - 2, index, index - 1});
-        }
+        const int count = (n + 1) * (n + 1);
+        mesh.points.Reserve(count);
+        mesh.uv.Reserve(count);
+        mesh.normals.SetNumUninitialized(count);
+        mesh.colors.SetNumUninitialized(count);
+        mesh.indices.Reserve(6 * n * n);
+        for (int x = 0; x <= n; ++x)
+            for (int y = 0; y <= n; ++y)
+            {
+                const FVector p(h * (2. * x / n - 1), w * (2. * y / n - 1), -24);
+                int index = mesh.points.Add(p);
+                mesh.uv.Add(FVector2D(p.Y, p.X) / 100.);
+                if (x && y)
+                    mesh.indices.Append({index - n - 2, index - n - 1, index, index - n - 2, index, index - 1});
+            }
+    }
+    for (int i = 0; i < mesh.points.Num(); ++i)
+    {
+        FVector &p = mesh.points[i];
+        double a = p.X * .029 + p.Y * .017 - time * 2, b = p.X * .012 - p.Y * .041 + time * 1.6;
+        double swell = wave(p);
+        p.Z = -24 + (4 * sin(a) + 2.7 * sin(b) + 1.8 * sin(1.8 * a - b) + swell);
+        // Не допускаем прохода деформированной сетки через отмель, рамку и флажки.
+        p.Z = FMath::Clamp(p.Z, -35., -9.);
+        mesh.colors[i] = ink(0xffffff, uint8(FMath::Clamp(abs(swell) * 9., 0., 255.)));
+        double dx = .116 * cos(a) + .032 * cos(b) + .084 * cos(1.8 * a - b);
+        double dy = .068 * cos(a) - .111 * cos(b) + .129 * cos(1.8 * a - b);
+        mesh.normals[i] = FVector(-dx, -dy, 1).GetSafeNormal();
     }
 }
 } // namespace Shoal

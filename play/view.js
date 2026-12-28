@@ -162,6 +162,7 @@ export function createView(canvas, board) {
         (h - 1) * 0.5 - Math.floor(i / w),
         0.1,
       );
+      tile.userData.code = board.cell(i);
       scene.add(tile);
       return tile;
     });
@@ -169,7 +170,7 @@ export function createView(canvas, board) {
     terrain.setup(w, h, grass);
     // После выхода из обучения восстанавливается и партия, где часть мин уже отмечена.
     const marked = tiles.reduce(
-      (count, _, i) => count + Number(board.cell(i) === -2),
+      (count, _, i) => count + Number(tiles[i].userData.code === -2),
       0,
     );
     landscape.setup(w, h, grass, board.left() + marked);
@@ -230,19 +231,18 @@ export function createView(canvas, board) {
         if (delay > 0) tile.userData.due = impactTime + delay / 1000;
       });
     const p = tiles[index].position;
+    const finished = board.result();
     env.impact(p.x, p.y, boom);
     for (let i = 0; i < tiles.length; i++) {
-      if (board.result()) {
-        tiles[i].userData.found = Boolean(board.found(i));
-        tiles[i].userData.wrong =
-          board.cell(i) === -2 && !tiles[i].userData.found;
+      // Модель меняется только при ходе. Сроки анимации остаются покадровыми.
+      const data = tiles[i].userData;
+      data.code = board.cell(i);
+      if (finished) {
+        data.found = Boolean(board.found(i));
+        data.wrong = data.code === -2 && !data.found;
       }
-      if (
-        (board.cell(i) >= 0 || tiles[i].userData.found) &&
-        !tiles[i].userData.open
-      ) {
-        tiles[i].userData.open =
-          impactTime + tiles[i].position.distanceTo(p) * 0.055;
+      if ((data.code >= 0 || data.found) && !data.open) {
+        data.open = impactTime + tiles[i].position.distanceTo(p) * 0.055;
       }
     }
   }
@@ -271,7 +271,7 @@ export function createView(canvas, board) {
     tiles.forEach((tile, i) => {
       const delay = tile.userData.open;
       const due = tile.userData.due;
-      const code = t < delay || t < due ? -1 : board.cell(i);
+      const code = t < delay || t < due ? -1 : tile.userData.code;
       if (due && t >= due) {
         const { x, y } = tile.position;
         const intensity = Math.min(1, age / 4);

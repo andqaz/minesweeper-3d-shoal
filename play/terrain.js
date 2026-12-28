@@ -180,17 +180,31 @@ export function surface(scene) {
     shadows.position.z = bg.position.z + 0.001;
     map?.dispose();
     map = new T.DataTexture(new Uint8Array(w * h * 4), w, h, T.RGBAFormat);
+    map.needsUpdate = true;
     uniforms.stateMap.value = map;
   }
   function update(t, tiles) {
     uniforms.clock.value = t;
     updateEmbers(t, tiles);
     haze.count = 0;
+    const bytes = map.image.data;
+    let dirty = false;
     tiles.forEach((tile, i) => {
       const u = tile.userData.progress;
-      map.image.data[4 * i] = Math.round(u * 255);
-      map.image.data[4 * i + 1] = tile.userData.ignition <= t ? 255 : 0;
-      map.image.data[4 * i + 2] = tile.userData.numbered ? 255 : 0;
+      const offset = i * 4;
+      const reveal = Math.round(u * 255);
+      const blast = tile.userData.ignition <= t ? 255 : 0;
+      const number = tile.userData.numbered ? 255 : 0;
+      if (
+        bytes[offset] !== reveal ||
+        bytes[offset + 1] !== blast ||
+        bytes[offset + 2] !== number
+      ) {
+        bytes[offset] = reveal;
+        bytes[offset + 1] = blast;
+        bytes[offset + 2] = number;
+        dirty = true;
+      }
       if (uniforms.theme.value >= 2 && u > 0 && u < 1) {
         const sand = uniforms.theme.value >= 3;
         for (let k = 0; k < 3; k++) {
@@ -216,7 +230,7 @@ export function surface(scene) {
       haze.instanceMatrix.needsUpdate = true;
       haze.instanceColor.needsUpdate = true;
     }
-    map.needsUpdate = true;
+    if (dirty) map.needsUpdate = true;
   }
   return {
     setup,

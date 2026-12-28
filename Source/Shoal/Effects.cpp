@@ -141,7 +141,7 @@ void Scene::particles(Mesh &mesh, Mesh &smoke)
 }
 int Scene::nextBlast()
 {
-    if (field.hit < 0)
+    if (field.hit < 0 || lastBlast >= field.resultDelay() * .001)
         return -1;
     int newest = -1;
     double age = time - blast;

@@ -267,7 +267,11 @@ void AShoalHUD::Frame()
     smoke.reset();
     flags.reset();
     Scene.markers(fx, flags);
-    LandscapeBuffer.reset();
+    // Сетка воды принадлежит HUD и остаётся на месте даже при временной смене Scene.
+    const FIntVector gridKey(f.width, f.height, Scene.lightweight ? 1 : 2);
+    if (Scene.biome != Shoal::Biome::Sea || WaterGrid != gridKey)
+        LandscapeBuffer.reset();
+    WaterGrid = Scene.biome == Shoal::Biome::Sea ? gridKey : FIntVector::ZeroValue;
     flags.submit(Cloth);
     Scene.landscape(LandscapeBuffer, span, span * H / W);
     Scene.particles(fx, smoke);

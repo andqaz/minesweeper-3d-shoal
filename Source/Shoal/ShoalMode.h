@@ -85,6 +85,7 @@ private:
     TObjectPtr<UProceduralMeshComponent> GridSurface;
     Shoal::TerrainState DrawnTerrain;
     Shoal::Mesh LandscapeBuffer;
+    FIntVector WaterGrid = FIntVector::ZeroValue;
     Shoal::Mesh EffectBuffer, SmokeBuffer, FlagBuffer;
     UPROPERTY()
     TObjectPtr<UProceduralMeshComponent> Ground;

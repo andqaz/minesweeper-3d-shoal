@@ -37,6 +37,7 @@ struct Field
 
 private:
     unsigned state = 1;
+    int lastIgnitionMs = 0;
     void plant(int first);
     void schedule();
     template <class F> void nearby(int i, F visit)

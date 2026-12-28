@@ -89,6 +89,15 @@ export function world(scene) {
     mines.clear();
 
     active = theme;
+    lamps.forEach((lamp, i) => {
+      lamp.visible = active === 2;
+      lamp.position.set(
+        anchor(i < 2 ? -5.95 : 5.95, w),
+        anchor(i % 2 ? 3.1 : -2.55, h),
+        unit * 0.94,
+      );
+      lamp.distance = 2.2 * unit;
+    });
     for (const { mesh } of items) scene.remove(mesh);
     items = [];
     if (!cache.has(theme))
@@ -113,7 +122,16 @@ export function world(scene) {
           (item) => item.motion === (w * h > 300 ? 13 : 12),
         );
         if (keg) cargo.attach(keg.mesh, w, h);
-        for (const { mesh } of items) scene.add(mesh);
+        for (const { mesh, motion, x, y, z, yaw } of items) {
+          if (motion === 0 && theme !== 4) {
+            mesh.position.set(anchor(x, w), anchor(y, h), unit * (z - 0.29));
+            mesh.scale.setScalar(unit);
+            mesh.rotation.set(0, 0, yaw, "ZYX");
+            mesh.updateMatrix();
+            mesh.matrixAutoUpdate = false;
+          }
+          scene.add(mesh);
+        }
       })
       .catch(console.error);
   }
@@ -125,18 +143,14 @@ export function world(scene) {
   function update(t, tiles) {
     mines.update(t, tiles, active);
     cargo.update(t, tiles);
-    lamps.forEach((lamp, i) => {
-      lamp.visible = active === 2;
-      lamp.position.set(
-        anchor(i < 2 ? -5.95 : 5.95, w),
-        anchor(i % 2 ? 3.1 : -2.55, h),
-        unit * 0.94,
-      );
-      lamp.distance = 2.2 * unit;
-      lamp.intensity = unit * unit * (3 + 0.2 * Math.sin(t * 3 + i));
-    });
+    if (active === 2)
+      lamps.forEach((lamp, i) => {
+        lamp.intensity = unit * unit * (3 + 0.2 * Math.sin(t * 3 + i));
+      });
     items.forEach((item, i) => {
       const { mesh, motion, x, y, z, yaw } = item;
+      // Сохраняем исходный индекс для фазы движения соседних объектов.
+      if (motion === 0 && active !== 4) return;
       const phase = t + i * 2.188;
       mesh.position.set(anchor(x, w), anchor(y, h), unit * (z - 0.29));
       mesh.scale.setScalar(unit);

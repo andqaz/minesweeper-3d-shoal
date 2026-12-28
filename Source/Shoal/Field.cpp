@@ -13,6 +13,7 @@ bool Field::reset(int w, int h, int bombs, unsigned seed)
     flags = result = 0;
     started = false;
     hit = -1;
+    lastIgnitionMs = 0;
     state = seed ? seed : 1;
     for (int i = 0; i < w * h; i++)
         cells[i] = {};
@@ -79,16 +80,13 @@ void Field::schedule()
         double u = size > 1 ? double(j) / (size - 1) : 0.;
         cells[order[j]].ignitionMs = 970 + int(duration * u * (1.64 - .64 * u));
     }
+    lastIgnitionMs = size ? cells[order[size - 1]].ignitionMs : 0;
 }
 int Field::resultDelay() const
 {
     if (result >= 0)
         return result ? 650 : 0;
-    int last = 0;
-    for (int i = 0; i < width * height; ++i)
-        if (cells[i].ignitionMs > last)
-            last = cells[i].ignitionMs;
-    return last + 1150;
+    return lastIgnitionMs + 1150;
 }
 bool Field::play(int index, bool mark)
 {
